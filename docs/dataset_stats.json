@@ -1,0 +1,100 @@
+{
+  "rules_version": "1",
+  "documents_in_archive": 4993,
+  "excluded": {
+    "no_complete_crowd_labels": 372,
+    "test_docs_without_complete_expert_labels": 8
+  },
+  "leakage": {
+    "pmid_overlap_pool_test": [],
+    "exact_duplicate_groups": [],
+    "near_duplicate_pairs_crossing_test": 0,
+    "dropped_from_pool_as_test_duplicates": [],
+    "near_dup_threshold": 0.5,
+    "shingle_words": 5,
+    "n_near_duplicate_pairs": 0
+  },
+  "splits": {
+    "train": {
+      "n": 3966,
+      "population": {
+        "docs_with_value": 3966,
+        "share": 1.0,
+        "mean_items": 3.47
+      },
+      "intervention": {
+        "docs_with_value": 3964,
+        "share": 0.999,
+        "mean_items": 4.78
+      },
+      "control": {
+        "docs_with_value": 1004,
+        "share": 0.253,
+        "mean_items": 0.33
+      },
+      "outcomes": {
+        "docs_with_value": 3966,
+        "share": 1.0,
+        "mean_items": 6.52
+      },
+      "sample_size": {
+        "docs_with_value": 2167,
+        "share": 0.546
+      }
+    },
+    "val": {
+      "n": 464,
+      "population": {
+        "docs_with_value": 464,
+        "share": 1.0,
+        "mean_items": 3.53
+      },
+      "intervention": {
+        "docs_with_value": 463,
+        "share": 0.998,
+        "mean_items": 4.59
+      },
+      "control": {
+        "docs_with_value": 130,
+        "share": 0.28,
+        "mean_items": 0.36
+      },
+      "outcomes": {
+        "docs_with_value": 464,
+        "share": 1.0,
+        "mean_items": 6.75
+      },
+      "sample_size": {
+        "docs_with_value": 262,
+        "share": 0.565
+      }
+    },
+    "test": {
+      "n": 183,
+      "population": {
+        "docs_with_value": 183,
+        "share": 1.0,
+        "mean_items": 3.2
+      },
+      "intervention": {
+        "docs_with_value": 183,
+        "share": 1.0,
+        "mean_items": 5.12
+      },
+      "control": {
+        "docs_with_value": 53,
+        "share": 0.29,
+        "mean_items": 0.42
+      },
+      "outcomes": {
+        "docs_with_value": 183,
+        "share": 1.0,
+        "mean_items": 8.62
+      },
+      "sample_size": {
+        "docs_with_value": 146,
+        "share": 0.798
+      }
+    }
+  }
+}

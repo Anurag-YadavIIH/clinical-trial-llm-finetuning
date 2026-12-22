@@ -1,0 +1,7 @@
+{
+  "n_test": 183,
+  "test_pmids_sha256": "a73ac2c1366c9740696ee935c25317d9a418419dab036aaaaf1406b2286ceb91",
+  "test_jsonl_sha256": "8dbf17e932486a15037d8f28758bb434258f319b12a22df349cc2aececc944cb",
+  "source_archive_sha256": "b7357503911ba9f708d04e24c1ab3fe9e0a79833910e53e2472ed21214a44e3f",
+  "rules_version": "1"
+}

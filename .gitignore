@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data and model files never go in git: the corpus has no stated licence and
+# abstracts are copyrighted. Only PMID lists and hashes are committed (splits/).
+/data/
+*.jsonl
+*.safetensors
+*.bin
+*.gguf
+*.pt
+/outputs/
+/mlruns/
+/checkpoints/
+
+# Secrets
+.env
+kaggle.json
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

@@ -1,0 +1,168 @@
+{
+  "n_docs": 183,
+  "missing_hierarchical": {
+    "participants": 0,
+    "interventions": 0
+  },
+  "keep_rule_f1": 0.5,
+  "fields": {
+    "population": {
+      "n_docs": 183,
+      "token": {
+        "precision": 0.6462574381459443,
+        "recall": 0.8808964781216649,
+        "f1": 0.7455514407009305,
+        "f1_ci": [
+          0.7138932496075353,
+          0.7772040543124882
+        ]
+      },
+      "span_exact": {
+        "precision": 0.48099415204678364,
+        "recall": 0.5447019867549668,
+        "f1": 0.5108695652173912
+      },
+      "span_overlap": {
+        "precision": 0.7426900584795322,
+        "recall": 0.8609271523178808,
+        "f1": 0.7974497065713526
+      },
+      "gold_spans_per_doc": 3.300546448087432,
+      "docs_with_gold_label": 183
+    },
+    "intervention_any": {
+      "n_docs": 183,
+      "token": {
+        "precision": 0.5980317940953823,
+        "recall": 0.8617398418325607,
+        "f1": 0.7060663613004133,
+        "f1_ci": [
+          0.6679860302677532,
+          0.7403365165984539
+        ]
+      },
+      "span_exact": {
+        "precision": 0.5928705440900562,
+        "recall": 0.5632798573975044,
+        "f1": 0.5776965265082266
+      },
+      "span_overlap": {
+        "precision": 0.817385866166354,
+        "recall": 0.8734402852049911,
+        "f1": 0.8444839151415177
+      },
+      "gold_spans_per_doc": 9.19672131147541,
+      "docs_with_gold_label": 183
+    },
+    "outcomes": {
+      "n_docs": 183,
+      "token": {
+        "precision": 0.8133333333333334,
+        "recall": 0.6949367088607595,
+        "f1": 0.7494880546075086,
+        "f1_ci": [
+          0.7183308494783904,
+          0.7775188120130518
+        ]
+      },
+      "span_exact": {
+        "precision": 0.5345997286295794,
+        "recall": 0.4518348623853211,
+        "f1": 0.48974518334369177
+      },
+      "span_overlap": {
+        "precision": 0.8799185888738128,
+        "recall": 0.7201834862385321,
+        "f1": 0.7920780140188735
+      },
+      "gold_spans_per_doc": 9.530054644808743,
+      "docs_with_gold_label": 183
+    },
+    "control": {
+      "n_docs": 183,
+      "token": {
+        "precision": 0.7556390977443609,
+        "recall": 0.9095022624434389,
+        "f1": 0.8254620123203285,
+        "f1_ci": [
+          0.7600849256900213,
+          0.8729281767955801
+        ]
+      },
+      "span_exact": {
+        "precision": 0.6952380952380952,
+        "recall": 0.6347826086956522,
+        "f1": 0.6636363636363636
+      },
+      "span_overlap": {
+        "precision": 0.7714285714285715,
+        "recall": 0.7130434782608696,
+        "f1": 0.7410878661087865
+      },
+      "gold_spans_per_doc": 0.6284153005464481,
+      "docs_with_gold_label": 62
+    },
+    "intervention": {
+      "n_docs": 183,
+      "token": {
+        "precision": 0.5840972499003587,
+        "recall": 0.8490730011587485,
+        "f1": 0.6920897284533648,
+        "f1_ci": [
+          0.6525887291693169,
+          0.7284671532846715
+        ]
+      },
+      "span_exact": {
+        "precision": 0.5829986613119144,
+        "recall": 0.5554846938775511,
+        "f1": 0.5689092096668845
+      },
+      "span_overlap": {
+        "precision": 0.8119143239625167,
+        "recall": 0.8622448979591837,
+        "f1": 0.8363230620479198
+      },
+      "gold_spans_per_doc": 8.568306010928962,
+      "docs_with_gold_label": 183
+    },
+    "sample_size_tokens": {
+      "n_docs": 183,
+      "token": {
+        "precision": 0.8915254237288136,
+        "recall": 0.8825503355704698,
+        "f1": 0.8870151770657673,
+        "f1_ci": [
+          0.8495238095238096,
+          0.9214285714285714
+        ]
+      },
+      "span_exact": {
+        "precision": 0.7869565217391304,
+        "recall": 0.8743961352657005,
+        "f1": 0.8283752860411899
+      },
+      "span_overlap": {
+        "precision": 0.9,
+        "recall": 0.9806763285024155,
+        "f1": 0.9386077575134857
+      },
+      "gold_spans_per_doc": 1.1311475409836065,
+      "docs_with_gold_label": 155
+    }
+  },
+  "sample_size_value": {
+    "first": {
+      "gold_has_value": 155,
+      "crowd_has_value": 156,
+      "exact_agreement_when_gold_has_value": 0.9870967741935484,
+      "both_none": 26
+    },
+    "headcount": {
+      "gold_has_value": 146,
+      "crowd_has_value": 146,
+      "exact_agreement_when_gold_has_value": 0.9794520547945206,
+      "both_none": 35
+    }
+  }
+}
