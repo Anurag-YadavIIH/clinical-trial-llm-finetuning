@@ -21,7 +21,7 @@ uv run python scripts/build_dataset.py   # needs the EBM-NLP archive, see docs/d
 | 1. Data: dataset choice, field check, PMID splits, locked test set | done, see [docs/data.md](docs/data.md) |
 | 2. Evaluation: scorer, metric definitions, checks on validation | done, see [docs/evaluation.md](docs/evaluation.md) |
 | 3. Baselines: prompts, scripts and rules | validation done, test run open, see [docs/baselines.md](docs/baselines.md) |
-| 4. QLoRA training | not started |
+| 4. QLoRA training | plan written, nothing trained, see [docs/training.md](docs/training.md) |
 | 5. Ablation | not started |
 | 6. Serving with Ollama | not started |
 | 7. Integration into medical-research-agent | not started |
@@ -34,6 +34,10 @@ Validation results only (464 abstracts, crowd labels). Test results against expe
 | --- | --- | --- | --- |
 | Qwen3-1.7B, zero-shot | 0.998 | 0.463 | 0.126 |
 | Qwen3-1.7B, few-shot | 0.989 | 0.475 | 0.157 |
+
+## How this was built
+
+Built by Anurag Yadav, with help from Claude Code, an AI coding assistant.
 
 ## Data
 

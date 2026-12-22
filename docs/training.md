@@ -1,0 +1,148 @@
+# Training plan: QLoRA on Qwen3-1.7B
+
+Phase 4 of the project. This is a plan. Nothing has been trained, and no number below is a training result.
+
+**Goal.** Fine-tune the baseline model on the 3,966 crowd-labelled training documents and find out whether it
+beats prompting the same model.
+
+## Training examples
+
+- Input: the zero-shot prompt of [baselines.md](baselines.md), unchanged (hash `ce013ecae631b7db`), built with the same
+  chat template call as the baseline runs, thinking off.
+- Answer: the target as compact JSON (`render_target`), followed by the end-of-turn token.
+- The loss is computed on the answer only, not on the instructions or the abstract.
+- A test must show that the input tokens in training equal those in `generate_hf.py`. A small template difference would
+  weaken the model without any error message.
+
+## Missing sample sizes
+
+1,799 of 3,966 training documents (45%) have `sample_size: null`. Many of these are missing labels, not missing
+numbers: a simple search finds a likely headcount in 988 of them. Training on them as they are would teach the
+model to answer `null` when the number is in the text. On the test set, 80% of the documents have a value.
+
+| Training documents | Count | Treatment of the sample size |
+| --- | --- | --- |
+| Number labelled | 2,167 | normal loss |
+| `null`, participant types labelled, and no whole number of 5 or more in the abstract | 252 | normal loss: this null can be trusted |
+| `null`, a sample size is labelled but gives no clear total | 178 | masked |
+| All other `null` | 1,369 | masked |
+
+**Masked** means that the value gets no loss (label -100). Everything else in the answer is trained normally. This applies
+to 1,547 documents.
+
+- **The 178 documents with a label.** In 165 a later number is larger than the first, so our own rule (`headcount`)
+  gave `null`. In 13 no number could be read. They stay masked because they mix real group sizes with stated totals, so
+  neither the null nor any one of the numbers can be trusted.
+- **Why not drop the masked documents?** Their four text fields are good training data, and they are 39% of the set.
+- **Why not fill in the numbers with a rule or a model?** That would add invented labels to the training data.
+- **Why this strict rule for a trusted null?** The headcount search misses 27% of the labelled numbers, so "nothing
+  found" does not prove that there is no number. "No number at all" is much safer.
+- **Known risk.** The model sees few nulls and may answer with a number too often. Zero-shot already gives one in 176
+  of 202 validation documents with a null label. Validation cannot show whether that is wrong, because crowd nulls
+  are not scored. The rate "expert null kept" on the test set will show it, and it is reported either way.
+  Anurag has accepted this risk.
+
+## LoRA settings
+
+| Setting | Value | Reason |
+| --- | --- | --- |
+| Base weights | 4-bit NF4, double quantisation, float16 compute | the QLoRA recipe; a T4 has no native bfloat16 |
+| Rank | 16 | middle value to start from; phase 5 tests others |
+| Alpha | 32 | scales the update by alpha / rank = 2; fixed so that only the rank changes later |
+| Target layers | all linear layers except the output layer | the QLoRA recipe; attention layers alone give the adapter less to work with |
+| Dropout | 0.05 | light protection against overfitting on noisy labels |
+| Bias | none | keeps the adapter small and easy to merge |
+| Learning rate | 2e-4, cosine decay, 3% warm-up | usual for QLoRA; the TRL default of 2e-5 is meant for training all weights |
+| Batch | 8 documents x 2 accumulation steps = 16 | 248 steps per epoch |
+| Epochs | 3 at most | the checkpoint is chosen on validation, so the last one need not be the best |
+| Maximum length | 2,048 tokens | see below |
+| Seed | 0 | fixed; one seed says nothing about variation between seeds |
+
+This trains about 17.4 million weights, roughly 1% of the model.
+
+**4-bit is not strictly needed.** Qwen3-1.7B takes about 3.4 GB in float16 and would fit on a 16 GB T4. QLoRA is kept
+because it leaves more memory for the batch and is the method this project sets out to test. The cost is slower steps
+and a small rounding error in the base weights.
+
+**Maximum length.** Estimated from the real token counts of the baseline runs, input and answer together take about
+870 tokens at the median and 1,200 at the 95th percentile. TRL cuts at 1,024 tokens by default, which would silently
+remove the end of many answers. The limit is set to 2,048. Longer documents (about 1 expected) are left out and
+counted, never cut.
+
+## Choosing the checkpoint
+
+1. Save a checkpoint every quarter epoch (62 steps) for resuming. Only the three at the end of an epoch are candidates.
+2. Merge each candidate into the float16 base model and run it with `generate_hf.py`: same prompt, greedy decoding,
+   1,024 new tokens, all 464 validation documents. The merged model is what is tested later, and it has the same
+   precision as the baselines.
+3. Choose the highest **mean field F1**. If two agree to within 0.005, take the earlier one.
+4. Validation loss is logged to spot overfitting but does not decide. It is not the metric, and a lower loss
+   can come with worse JSON.
+
+One configuration is trained. It is run again only for a technical fault, and the fault is written down here.
+Comparing settings belongs to phase 5.
+
+The validation score of the chosen checkpoint is slightly too good, because it was picked on the same documents. It
+is reported as a validation number and never as the result.
+
+## Memory, resuming and logging
+
+**One T4 (16 GB).**
+
+- Before the real run, train a few steps on the 8 longest documents and record the peak memory. If that does not fit,
+  use 4 x 4 instead of 8 x 2, which keeps the effective batch at 16. Gradient checkpointing stays on.
+- Set `fp16=True` and `bf16=False`. TRL turns bfloat16 on by default.
+- Show only one GPU (`CUDA_VISIBLE_DEVICES=0`). Kaggle can offer two, and TRL refuses to run on both from one process.
+- Time per step is measured in the same trial and written here before the full run. No estimate is given yet.
+
+**Resuming.**
+
+- Each checkpoint holds the adapter, optimiser, learning-rate schedule, gradient scaler and random state, so a
+  resumed run continues where it stopped.
+- The full run is a Kaggle background run ("Save & Run All"), which does not need an open browser. Its saved output is
+  attached to the next run as an input, and the script continues from the newest complete checkpoint in it.
+- Nothing is uploaded to Hugging Face. If the measured time per step puts the full run above 8 hours, an upload to
+  a private repository is proposed first.
+- As in phase 3, the script stops if the settings, data hash or prompt hash differ from the saved run.
+- Resuming is tested on purpose: stop a short trial, resume it and compare it with an uninterrupted one.
+
+**MLflow.**
+
+- Stored in one SQLite file next to the checkpoints, so it is part of the saved output. A resumed session continues the same run
+  (`MLFLOW_RUN_ID`) instead of starting a new one.
+- Logged: git commit, prompt and data hashes, base model revision, package versions, GPU, all settings, the counts of
+  the sample-size table, training and validation loss, peak memory, and the validation scores of each candidate.
+- Never logged: abstracts, labels, prompts or model outputs. The file stays in `outputs/`, which git ignores.
+
+**Versions.** transformers stays at 5.20.2, as in the baselines. TRL 1.20.0 accepts it. The exact versions of peft and
+bitsandbytes are pinned after the first trial that works. Training packages get their own dependency group.
+
+## When fine-tuning counts as better
+
+Fine-tuning must beat **both** zero-shot and few-shot on the test set, in mean field F1, each with a paired 95% interval
+above 0.
+
+| Fine-tuned minus zero-shot | Fine-tuned minus few-shot | Conclusion |
+| --- | --- | --- |
+| above 0 | above 0 | fine-tuning helps |
+| only one of the two above 0 | | not shown: reported with both numbers |
+| neither above 0 | | fine-tuning did not help, reported plainly |
+
+- If it passes, mean unique-token F1 decides the wording for each comparison, by the table in
+  [evaluation.md](evaluation.md). If only the headline improves, the gain is called mostly annotation style.
+- This matters here because the model learns from crowd labels, and so learns the crowd's style too.
+- Few-shot means example set 1. The weaker second set is not a baseline, and beating it proves nothing.
+- The larger hosted model and the crowd labels are shown for scale and do not decide.
+- "Expert null kept" on the test set is reported next to sample size accuracy, whatever it shows.
+- **How small a gain can be seen.** The few-shot minus zero-shot interval on validation is about 0.026 wide on each
+  side. Scaled to 183 test documents, that is roughly 0.04. A smaller real gain may not show.
+- The test set is run once, for all systems together, after Anurag approves it. Whatever the validation scores are,
+  the test result is reported.
+
+## Before training starts
+
+1. Unit tests for the loss mask: labelled number, trusted null, masked null, and nothing but the answer trained.
+2. Input tokens equal to the baseline prompt.
+3. Memory, timing and resume trials on the T4.
+
+The adapter is trained on data without a stated licence, so it is not published.

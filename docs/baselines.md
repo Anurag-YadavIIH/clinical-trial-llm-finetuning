@@ -106,23 +106,30 @@ intervals. All numbers: `docs/baselines_val.json`. These are not test results.
 | Few-shot minus second examples | +0.051 [+0.030, +0.076] | +0.042 [+0.020, +0.067] |
 
 Outputs that hit the token limit: 1 zero-shot, 3 few-shot, 0 with the second examples. No run ran out of memory.
+The file of the second set shows this for every document (batch size 8 throughout). For the first two runs the evidence is the
+Kaggle log: no out-of-memory message, and 29 and 58 batches, which is exactly 464 / 16 and 464 / 8.
 
 **What this shows**
 
 1. **The worked examples did not clearly help.** The headline difference between few-shot and zero-shot includes 0. The
-   examples raised population and intervention F1 a little and made the model invent a control less often
-   (-0.090 [-0.128, -0.051]), but not the average over the four fields.
+   examples made the model invent a control less often (-0.090 [-0.128, -0.051]) and raised population and intervention
+   F1 a little, but not the average over the four fields. The two gains are mostly annotation style: on unique-token F1
+   they are +0.014 [-0.008, +0.034] and +0.002 [-0.015, +0.019]. The examples also made hallucination worse: +0.031
+   [+0.015, +0.046] over all values, and for population from 0.219 to 0.356 (+0.137 [+0.097, +0.177]).
 2. **The choice of examples matters.** The second set scores lower, and that interval excludes 0. A few-shot score
    therefore describes one prompt, not what this model can do at best.
 3. **The model copies from the examples.** With the first set, 101 values in 54 of 464 documents are missing from the
-   document's own abstract but stand in the abstract of an example, such as "patients with acute ureteral colic". With
-   the second set it is 170 values in 34 documents. A few short ones may be coincidence. Most other values that were not
-   found use only words of the abstract, but not as one phrase. Numbers: `scripts/check_copying.py`.
+   document's own abstract but stand in the abstract of an example. The most common one, 40 of the 101, is a phrase about
+   "patients with arteriographically proven coronary artery disease". With the second set it is 170 values in 34
+   documents. This is not coincidence: the zero-shot run, which never saw the examples, has 1 such value for the first
+   set and 0 for the second. Most other values that were not found use only words of the abstract, but not as one
+   phrase. Numbers: `scripts/check_copying.py`.
 4. **Control is the weakest field.** It looks good when it should be empty and misses more than half of the real controls.
 
-**Rule added after seeing these results, before any training.** Because zero-shot and few-shot are about equal here,
-fine-tuning must beat **both** on the test set, each with a paired interval above 0. This is stricter than rule 4. The
-prompt and the examples are not changed.
+**Rule added after seeing these results, before any training.** Because there is no clear difference between
+zero-shot and few-shot here (the interval still allows a few-shot gain of up to 0.039), fine-tuning must beat **both**
+on the test set, each with a paired interval above 0. This is stricter than rule 4. The prompt and the examples are not
+changed.
 
 ## Commands
 
