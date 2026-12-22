@@ -21,6 +21,7 @@ from pico_extract.evaluation.schema import SCHEMA, parse_output
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from check_copying import origin  # noqa: E402
 from generate_hf import check_same_run, drop_partial_line, read_jsonl  # noqa: E402
 from run_groq import DailyLimit, api_key, ask, output_row  # noqa: E402
 
@@ -186,3 +187,11 @@ def test_key_is_read_from_env_file(tmp_path, monkeypatch):
 
 def test_committed_env_example_holds_no_key():
     assert json.dumps((ROOT / ".env.example").read_text().strip()) == '"GROQ_API_KEY="'
+
+
+def test_origin_of_a_value():
+    abstract, examples = "Adults with asthma got drug X.", ["Children with colic got drug Y."]
+    assert origin("drug X", abstract, examples) == "found"
+    assert origin("Children with colic", abstract, examples) == "copied"
+    assert origin("asthma adults", abstract, examples) == "reworded"
+    assert origin("older adults", abstract, examples) == "other"

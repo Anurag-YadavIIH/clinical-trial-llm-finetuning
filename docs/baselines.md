@@ -81,11 +81,48 @@ whatever the result; set 2 is never run on the test set and is not used to pick 
    unique-token F1 decides how that is described, by the reading table in [evaluation.md](evaluation.md): if only the
    headline improves, the gain is reported as mostly annotation style.
 
-## Results
+## Results on validation
 
-Not run yet. The generation script was only checked for technical faults on 3 validation documents on a CPU:
-all outputs were valid JSON and stopped on their own, and an interrupted run resumed. No score was computed and
-nothing was changed because of it.
+Qwen3-1.7B on 464 validation documents with crowd labels, run on a Kaggle T4 on 23 December 2026. Brackets are 95% bootstrap
+intervals. All numbers: `docs/baselines_val.json`. These are not test results.
+
+| Metric | Zero-shot | Few-shot (baseline) | Few-shot, second examples |
+| --- | --- | --- | --- |
+| JSON valid | 0.998 [0.994, 1.000] | 0.989 [0.978, 0.998] | 0.998 [0.994, 1.000] |
+| Mean field F1 | 0.463 [0.442, 0.484] | 0.475 [0.450, 0.502] | 0.424 [0.403, 0.446] |
+| Mean unique-token F1 | 0.528 [0.506, 0.550] | 0.525 [0.498, 0.551] | 0.482 [0.460, 0.506] |
+| Population F1 | 0.546 [0.526, 0.567] | 0.581 [0.560, 0.600] | 0.557 [0.537, 0.576] |
+| Intervention F1 | 0.467 [0.443, 0.491] | 0.497 [0.472, 0.520] | 0.391 [0.367, 0.414] |
+| Control F1 | 0.307 [0.229, 0.386] | 0.298 [0.203, 0.396] | 0.233 [0.159, 0.308] |
+| Outcomes F1 | 0.531 [0.511, 0.551] | 0.525 [0.506, 0.546] | 0.515 [0.496, 0.535] |
+| Control left empty | 0.826 [0.786, 0.865] | 0.913 [0.882, 0.942] | 0.919 [0.890, 0.945] |
+| Control missed | 0.546 [0.460, 0.633] | 0.585 [0.500, 0.670] | 0.677 [0.594, 0.758] |
+| Sample size accuracy | 0.866 [0.826, 0.905] | 0.870 [0.830, 0.909] | 0.878 [0.838, 0.917] |
+| Hallucinated values | 0.126 [0.113, 0.138] | 0.157 [0.144, 0.170] | 0.138 [0.122, 0.155] |
+
+| Paired difference | Mean field F1 | Mean unique-token F1 |
+| --- | --- | --- |
+| Few-shot minus zero-shot | +0.012 [-0.013, +0.039] | -0.004 [-0.030, +0.023] |
+| Few-shot minus second examples | +0.051 [+0.030, +0.076] | +0.042 [+0.020, +0.067] |
+
+Outputs that hit the token limit: 1 zero-shot, 3 few-shot, 0 with the second examples. No run ran out of memory.
+
+**What this shows**
+
+1. **The worked examples did not clearly help.** The headline difference between few-shot and zero-shot includes 0. The
+   examples raised population and intervention F1 a little and made the model invent a control less often
+   (-0.090 [-0.128, -0.051]), but not the average over the four fields.
+2. **The choice of examples matters.** The second set scores lower, and that interval excludes 0. A few-shot score
+   therefore describes one prompt, not what this model can do at best.
+3. **The model copies from the examples.** With the first set, 101 values in 54 of 464 documents are missing from the
+   document's own abstract but stand in the abstract of an example, such as "patients with acute ureteral colic". With
+   the second set it is 170 values in 34 documents. A few short ones may be coincidence. Most other values that were not
+   found use only words of the abstract, but not as one phrase. Numbers: `scripts/check_copying.py`.
+4. **Control is the weakest field.** It looks good when it should be empty and misses more than half of the real controls.
+
+**Rule added after seeing these results, before any training.** Because zero-shot and few-shot are about equal here,
+fine-tuning must beat **both** on the test set, each with a paired interval above 0. This is stricter than rule 4. The
+prompt and the examples are not changed.
 
 ## Commands
 

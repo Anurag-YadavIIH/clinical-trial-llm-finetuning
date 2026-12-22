@@ -20,7 +20,7 @@ uv run python scripts/build_dataset.py   # needs the EBM-NLP archive, see docs/d
 | --- | --- |
 | 1. Data: dataset choice, field check, PMID splits, locked test set | done, see [docs/data.md](docs/data.md) |
 | 2. Evaluation: scorer, metric definitions, checks on validation | done, see [docs/evaluation.md](docs/evaluation.md) |
-| 3. Baselines: prompts, scripts and rules | in progress, no scores yet, see [docs/baselines.md](docs/baselines.md) |
+| 3. Baselines: prompts, scripts and rules | validation done, test run open, see [docs/baselines.md](docs/baselines.md) |
 | 4. QLoRA training | not started |
 | 5. Ablation | not started |
 | 6. Serving with Ollama | not started |
@@ -28,11 +28,12 @@ uv run python scripts/build_dataset.py   # needs the EBM-NLP archive, see docs/d
 
 ## Results
 
-No model has been run yet. This table stays empty until a run produces numbers.
+Validation results only (464 abstracts, crowd labels). Test results against expert labels follow after fine-tuning. Intervals and discussion: [docs/baselines.md](docs/baselines.md).
 
 | Model | JSON valid | Mean field F1 | Hallucinated values |
 | --- | --- | --- | --- |
-| | | | |
+| Qwen3-1.7B, zero-shot | 0.998 | 0.463 | 0.126 |
+| Qwen3-1.7B, few-shot | 0.989 | 0.475 | 0.157 |
 
 ## Data
 
