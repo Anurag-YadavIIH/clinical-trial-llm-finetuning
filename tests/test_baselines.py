@@ -1,4 +1,5 @@
 import email.message
+import http.client
 import io
 import json
 import sys
@@ -85,13 +86,17 @@ def test_choose_examples_is_fixed_by_rule():
     chosen = choose_examples(train)
     assert [bool(r["target"]["control"]) for r in chosen] == [False, True, False]
     assert choose_examples(train[::-1]) == chosen
+    second = choose_examples(train, 2)
+    assert [bool(r["target"]["control"]) for r in second] == [False, True, False]
+    assert not {r["pmid"] for r in chosen} & {r["pmid"] for r in second}
     with pytest.raises(ValueError):
         choose_examples(train[:20])
 
 
 def test_committed_examples_are_training_documents():
     examples = read_pmids(ROOT / "splits/fewshot_pmids.txt")
-    assert len(examples) == 3
+    examples += read_pmids(ROOT / "splits/fewshot_set2_pmids.txt")
+    assert len(set(examples)) == 6
     assert set(examples) <= set(read_pmids(ROOT / "splits/train_pmids.txt"))
 
 
@@ -143,6 +148,13 @@ def test_short_limits_and_server_errors_are_waited_out():
     send, waits = scripted(http_error(429, retry_after="7"), http_error(503), TimeoutError(), {"ok": 1})
     assert ask({}, "k", send, waits.append) == {"ok": 1}
     assert waits == [8, 11, 21]  # 7 + 1, then 5 * 2 + 1 and 5 * 4 + 1
+
+
+def test_dropped_connections_are_retried():
+    dropped = (http.client.RemoteDisconnected(), http.client.IncompleteRead(b""), ConnectionResetError())
+    send, waits = scripted(*dropped, {"ok": 1})
+    assert ask({}, "k", send, waits.append) == {"ok": 1}
+    assert waits == [6, 11, 21]
 
 
 def test_daily_limit_and_other_errors_stop_the_run():

@@ -1,6 +1,7 @@
 # Baselines: what fine-tuning has to beat
 
-Phase 3 of the project. Everything on this page was fixed before any model was run.
+Phase 3 of the project. The systems, the prompt and the first example set were fixed before any model was run.
+Later additions are marked as such.
 
 ## Systems
 
@@ -37,7 +38,17 @@ The first version of the rule asked only for a sample size, filled fields and a 
 study of a rating scale and an abstract that mentions placebo without a control label. Such examples contradict the
 instructions and would weaken the baseline, which would flatter fine-tuning. The rule was therefore extended,
 before any model was run, with three checks that the labels follow the instructions. 381 training documents pass
-these checks. The chosen labels are still crowd labels and still contain some noise.
+these checks.
+
+**The checks are not perfect.** The labels come from the crowd, and a simple rule cannot see everything. In the chosen
+set, 384024 lists a sentence about doses as population; 11824175 lists 3 children from an earlier report; 2486557 is a
+trial protocol, so its sample size of 1,000 is planned, and it lists a diagnostic test as an intervention. Replacing them
+by hand would swap a rule for an opinion, so they stay.
+
+**Second example set (added after the first run had started, before any score was seen).** To measure how much the
+few-shot score depends on the three examples, the next three documents by the same rule are run on validation only
+(`splits/fewshot_set2_pmids.txt`, prompt hash `f6632cfbfa63f614`). They are noisy too. Set 1 stays the baseline
+whatever the result; set 2 is never run on the test set and is not used to pick the better one.
 
 ## Generation
 
@@ -48,8 +59,13 @@ these checks. The chosen labels are still crowd labels and still contain some no
 | Precision | float16 | chosen by the provider |
 
 - No constrained decoding and no repair: valid JSON is part of the task.
-- The Qwen3 model card suggests sampling instead of greedy decoding because of possible repetition. Greedy is used
-  so that a run can be repeated. The number of outputs that hit the token limit is reported with the results.
+- The Qwen3 model card suggests sampling instead of greedy decoding because of possible repetition. Greedy removes the
+  randomness of sampling, but a rerun is not guaranteed to be identical: batch size and padding can change float16
+  results slightly. The number of outputs that hit the token limit is reported with the results.
+- Batch size is 16 for zero-shot and 8 for few-shot, and is halved if the GPU runs out of memory. Runs made with the
+  current script store it for every document. The first two runs were made with an earlier copy that did not; their logs
+  show whether it was halved.
+- transformers is pinned to 5.20.2 in the notebook, the version Kaggle had for the first runs.
 - A hosted model can change without notice, so its run date and served model name are stored.
 
 ## Rules
@@ -59,7 +75,9 @@ these checks. The chosen labels are still crowd labels and still contain some no
 2. The hosted model is tried on 5 validation documents only, because the free plan is small. It is scored on the
    test set and is not used to choose anything.
 3. The test set is run once, after the validation runs are accepted.
-4. "Fine-tuning helps" requires beating the few-shot row on mean field F1, with a paired interval above 0.
+4. "Fine-tuning helps" requires beating the few-shot row on mean field F1, with a paired interval above 0. Mean
+   unique-token F1 decides how that is described, by the reading table in [evaluation.md](evaluation.md): if only the
+   headline improves, the gain is reported as mostly annotation style.
 
 ## Results
 

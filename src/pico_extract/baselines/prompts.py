@@ -14,7 +14,6 @@ import re
 from pico_extract.evaluation.schema import TEXT_FIELDS
 
 FIELDS = (*TEXT_FIELDS, "sample_size")
-MODES = ("zero_shot", "few_shot")
 FEWSHOT_SALT = "pico-extract-llm/fewshot/v1"
 
 SYSTEM = """You extract facts from abstracts of clinical trials. Reply with one JSON object and nothing \
@@ -85,8 +84,9 @@ def labels_follow_instructions(r: dict) -> bool:
     )
 
 
-def choose_examples(train: list[dict]) -> list[dict]:
-    """Three training documents, chosen by rule and not by hand.
+def choose_examples(train: list[dict], set_number: int = 1) -> list[dict]:
+    """Three training documents, chosen by rule and not by hand. Set 1 is the baseline; set 2 is the next
+    three by the same rule, used on validation to see how much the score depends on the examples.
 
     Eligible: a labelled sample size, at least one population, intervention and outcome phrase, 1,000
     to 1,800 characters, and labels that follow the instructions. Eligible documents are ordered by a
@@ -108,8 +108,9 @@ def choose_examples(train: list[dict]) -> list[dict]:
         return hashlib.sha256(f"{FEWSHOT_SALT}:{r['pmid']}".encode()).hexdigest()
 
     pool = sorted(filter(eligible, train), key=key)
-    without = [r for r in pool if not r["target"]["control"]][:2]
-    with_control = [r for r in pool if r["target"]["control"]][:1]
+    n = set_number - 1
+    without = [r for r in pool if not r["target"]["control"]][2 * n : 2 * n + 2]
+    with_control = [r for r in pool if r["target"]["control"]][n : n + 1]
     if len(without) < 2 or not with_control:
         raise ValueError("not enough eligible training documents for the examples")
     return [without[0], with_control[0], without[1]]

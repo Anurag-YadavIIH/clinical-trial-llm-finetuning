@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import time
@@ -47,7 +48,7 @@ def post(body: dict, key: str) -> dict:
     headers = {
         "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
-        "User-Agent": "clinical-trial-llm-finetuning/0.1",  # the default Python agent is often blocked
+        "User-Agent": "python-client/1.0",  # the default Python agent is often blocked
     }
     req = urllib.request.Request(URL, data=json.dumps(body).encode("utf-8"), headers=headers)
     with urllib.request.urlopen(req, timeout=120) as r:
@@ -76,7 +77,7 @@ def ask(
             else:
                 detail = e.read().decode("utf-8", "replace")[:300]
                 raise SystemExit(f"STOP: HTTP {e.code}: {detail}") from e
-        except (urllib.error.URLError, TimeoutError):
+        except (OSError, http.client.HTTPException, json.JSONDecodeError):  # dropped or cut-off reply
             wait = 5 * 2**attempt
         sleep(wait + 1)
     raise DailyLimit(f"no answer after {tries} tries")

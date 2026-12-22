@@ -66,6 +66,7 @@ def generate_batch(model, tokenizer, batch: list[dict], max_new_tokens: int) -> 
                 "finish": "length" if end is None else "stop",
                 "prompt_tokens": int(mask.sum()),
                 "output_tokens": len(ids) if end is None else end,
+                "batch_size": len(batch),
             }
         )
     return rows
@@ -94,6 +95,7 @@ def main() -> None:
         "dtype": args.dtype,
         "decoding": "greedy, thinking off",
         "max_new_tokens": args.max_new_tokens,
+        "batch_size": args.batch_size,
         "prompts_sha256": hashlib.sha256(args.prompts.read_bytes()).hexdigest(),
         "transformers": transformers.__version__,
     }
