@@ -196,6 +196,13 @@ def test_the_trainer_keeps_the_mask(tokenizer, small_run, tmp_path):
         assert labels == expected[tuple(ids)]
 
 
+def test_distance_counts_all_weights_together():
+    a = {"x": torch.zeros(4), "y": torch.zeros(2, 2)}
+    b = {"x": torch.tensor([3.0, 0, 0, 0]), "y": torch.tensor([[0, 4.0], [0, 0]])}
+    assert tq.distance(a, b) == 5  # 3-4-5 triangle
+    assert tq.distance(a, a) == 0
+
+
 def test_resumed_run_equals_the_uninterrupted_one(tokenizer, small_run, tmp_path):
     settings, rows = small_run
     steps = {"max_steps": 4, "save_strategy": "steps", "save_steps": 2, "eval_strategy": "no"}

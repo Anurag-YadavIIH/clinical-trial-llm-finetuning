@@ -1,7 +1,7 @@
 # Training plan: QLoRA on Qwen3-1.7B
 
-Phase 4 of the project. The plan is approved and the code is written. Nothing has been trained yet, and no number below is
-a training result.
+Phase 4 of the project. The full run was started on 23 December 2026. Until its results are added here, no number below is a
+result of the trained model.
 
 **Goal.** Fine-tune the baseline model on the 3,966 crowd-labelled training documents and find out whether it
 beats prompting the same model.
@@ -94,7 +94,7 @@ is reported as a validation number and never as the result.
   use 4 x 4 instead of 8 x 2, which keeps the effective batch at 16. Gradient checkpointing stays on.
 - Set `fp16=True` and `bf16=False`. TRL turns bfloat16 on by default.
 - Show only one GPU (`CUDA_VISIBLE_DEVICES=0`). Kaggle can offer two, and TRL refuses to run on both from one process.
-- Time per step is measured in the same trial and written here before the full run. No estimate is given yet.
+- Time per step is measured in the same trial; the results are below.
 
 **Resuming.**
 
@@ -164,8 +164,30 @@ above 0.
 - The adapter attaches to every 4-bit linear layer except the output layer. A merged model answers like the adapter it was
   made from, and `generate_hf.py` runs on it.
 
-**Open until the trial on the T4:** peak memory, time per step, fp16 with its gradient scaler, and resuming on a GPU, where
-small differences are normal. The trial accepts a difference of at most 5% of the weight change that the training made.
+**Trial on a Kaggle T4 (23 December 2026, commit `7fb25c4`):**
+
+| Measured | Result |
+| --- | --- |
+| Peak memory on the 16 longest documents (1,506 to 1,997 tokens) | 9.25 GiB used, 10.27 GiB reserved, of 14.56 GiB |
+| Time per step | 20.3 s on average over 20 steps, 24.1 s at most |
+| One validation pass | 183 s |
+| Estimate for the full run of 744 steps | 4.8 hours, below the 8-hour limit |
+| fp16 with its gradient scaler | works; training loss fell from 1.32 to 0.41 in the first 20 steps |
+
+**The resume check failed at first, and the check was wrong.** It compared the largest single weight difference with the
+largest single change, allowed 5%, and found 11%. A second run on the same T4 then measured how much runs differ
+anyway. Shares are relative to the change made by six training steps:
+
+| Compared | Largest single weight | All weights together |
+| --- | --- | --- |
+| Two identical, uninterrupted runs | 61% | 0.6% |
+| Uninterrupted and resumed | 11% | 0.1% |
+| Two resumed runs | 9% | 0.1% |
+| Uninterrupted and resumed without optimiser and schedule (a fault on purpose) | 91% | 56% |
+
+A resumed run differs less than two identical runs do, so resuming works. The largest single weight cannot separate noise from a
+fault; all weights together can. The check now uses all weights together, with the same 5% limit. This changes the
+trial only, not the training code, and the full run was started from `7fb25c4`.
 
 **After a stop**, MLflow can show the steps since the last complete checkpoint twice, because they were run twice.
 

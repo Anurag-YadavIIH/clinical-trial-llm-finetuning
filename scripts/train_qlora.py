@@ -401,6 +401,11 @@ def adapter_state(model) -> dict:
     return {n: p.detach().float().cpu().clone() for n, p in model.named_parameters() if p.requires_grad}
 
 
+def distance(a: dict, b: dict) -> float:
+    """Euclidean distance between two sets of weights, over all of them together."""
+    return math.sqrt(sum(float((a[n].double() - b[n].double()).square().sum()) for n in a))
+
+
 def resume_trial(args, tokenizer, train, val, settings: dict) -> dict:
     """Six steps in one go, against three steps, a fresh start from the saved checkpoint, and three more."""
     folders = {name: args.out / f"resume_{name}" for name in ("whole", "stopped")}
@@ -429,13 +434,13 @@ def resume_trial(args, tokenizer, train, val, settings: dict) -> dict:
         del trainer, model
         free_memory()
     whole, stopped = states["whole"], states["stopped"]
-    moved = max(float((whole[n] - before[n]).abs().max()) for n in whole)
-    differ = max(float((whole[n] - stopped[n]).abs().max()) for n in whole)
+    moved, differ = distance(whole, before), distance(whole, stopped)
     return {
         "steps": steps_done,
-        "largest_weight_change_by_training": moved,
-        "largest_difference_after_resuming": differ,
-        # a GPU does not add numbers in a fixed order, so equal means far smaller than the training itself
+        "weight_change_by_training": moved,
+        "difference_after_resuming": differ,
+        # A GPU does not add numbers in a fixed order, so equal means far smaller than the training itself.
+        # All weights count together: the largest single difference is noise even between identical runs.
         "same": moved > 0 and differ <= 0.05 * moved,
     }
 
