@@ -11,6 +11,15 @@ dependencies = []
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6"]
 eval = ["jsonschema>=4.18"]
+# Only for tests of the training code on a CPU: uv run --group train pytest tests/test_training_torch.py
+# Kaggle installs the same versions in the notebook and brings its own torch.
+train = [
+    "transformers==5.20.2; python_version >= '3.12'",
+    "trl==1.20.0; python_version >= '3.12'",
+    "peft==0.22.0; python_version >= '3.12'",
+    "bitsandbytes==0.51.0; python_version >= '3.12'",
+    "mlflow==3.19.0; python_version >= '3.12'",
+]
 
 [tool.uv]
 default-groups = ["dev", "eval"]

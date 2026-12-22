@@ -1,6 +1,7 @@
 # Training plan: QLoRA on Qwen3-1.7B
 
-Phase 4 of the project. This is a plan. Nothing has been trained, and no number below is a training result.
+Phase 4 of the project. The plan is approved and the code is written. Nothing has been trained yet, and no number below is
+a training result.
 
 **Goal.** Fine-tune the baseline model on the 3,966 crowd-labelled training documents and find out whether it
 beats prompting the same model.
@@ -89,7 +90,7 @@ is reported as a validation number and never as the result.
 
 **One T4 (16 GB).**
 
-- Before the real run, train a few steps on the 8 longest documents and record the peak memory. If that does not fit,
+- Before the real run, train a few steps on the 16 longest documents and record the peak memory. If that does not fit,
   use 4 x 4 instead of 8 x 2, which keeps the effective batch at 16. Gradient checkpointing stays on.
 - Set `fp16=True` and `bf16=False`. TRL turns bfloat16 on by default.
 - Show only one GPU (`CUDA_VISIBLE_DEVICES=0`). Kaggle can offer two, and TRL refuses to run on both from one process.
@@ -114,8 +115,9 @@ is reported as a validation number and never as the result.
   the sample-size table, training and validation loss, peak memory, and the validation scores of each candidate.
 - Never logged: abstracts, labels, prompts or model outputs. The file stays in `outputs/`, which git ignores.
 
-**Versions.** transformers stays at 5.20.2, as in the baselines. TRL 1.20.0 accepts it. The exact versions of peft and
-bitsandbytes are pinned after the first trial that works. Training packages get their own dependency group.
+**Versions.** transformers stays at 5.20.2, as in the baselines. TRL 1.20.0, peft 0.22.0, bitsandbytes
+0.51.0 and mlflow 3.19.0 are pinned to the versions used for the checks below. Training packages have their own dependency
+group (`train`).
 
 ## When fine-tuning counts as better
 
@@ -139,10 +141,40 @@ above 0.
 - The test set is run once, for all systems together, after Anurag approves it. Whatever the validation scores are,
   the test result is reported.
 
-## Before training starts
+## Code and checks
 
-1. Unit tests for the loss mask: labelled number, trusted null, masked null, and nothing but the answer trained.
-2. Input tokens equal to the baseline prompt.
-3. Memory, timing and resume trials on the T4.
+| File | Purpose |
+| --- | --- |
+| `src/pico_extract/training/examples.py` | the sample-size rule and the training rows |
+| `scripts/build_training_upload.py` | fills `outputs/phase4/kaggle_upload/` from the train and validation splits only |
+| `scripts/train_qlora.py` | trial, training with resume, and merging, in one file without repository imports |
+| `notebooks/phase4_training.ipynb` | starts the script on Kaggle |
+
+**Done on a CPU, with a tiny random model and the real tokenizer:**
+
+- Loss mask: labelled number, trusted null, masked null, and nothing but the answer trained. On all 464 validation
+  documents the masked tokens are exactly the sample-size value.
+- Input tokens equal those of `generate_hf.py`, and their number equals the one recorded in the Kaggle zero-shot run
+  for all 464 documents.
+- The script stops unless exactly the LoRA weights are trained and all are float32. It checks this before training, after a
+  checkpoint is loaded, and at every save.
+- A run was killed in the middle and continued from a copy of its output: a checkpoint without its end marker was ignored,
+  the run finished, and MLflow kept one run. A run with other settings was refused. After a clean stop, the resumed weights
+  were identical to those of an uninterrupted run.
+- The adapter attaches to every 4-bit linear layer except the output layer. A merged model answers like the adapter it was
+  made from, and `generate_hf.py` runs on it.
+
+**Open until the trial on the T4:** peak memory, time per step, fp16 with its gradient scaler, and resuming on a GPU, where
+small differences are normal. The trial accepts a difference of at most 5% of the weight change that the training made.
+
+**After a stop**, MLflow can show the steps since the last complete checkpoint twice, because they were run twice.
+
+```bash
+uv run python scripts/build_training_upload.py
+uv run --group train pytest tests/test_training_torch.py   # needs the Qwen3 tokenizer in the local cache
+# on Kaggle, through the notebook
+python train_qlora.py trial --out /kaggle/working/trial
+python train_qlora.py train --out /kaggle/working/run
+```
 
 The adapter is trained on data without a stated licence, so it is not published.
