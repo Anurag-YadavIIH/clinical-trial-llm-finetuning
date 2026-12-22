@@ -1,8 +1,12 @@
-# pico-extract-llm
+# Clinical Trial Data Extraction with a Fine-Tuned LLM
 
-Fine-tune a small open instruct model (1.5B to 3B parameters) with QLoRA to extract structured study data from PubMed abstracts, and measure honestly whether it beats prompting the same model and a larger hosted model.
+The goal of this project is to train a small open language model to read the abstract of a clinical trial and return its key facts as structured data: who was studied, what was tested, what it was compared with, what was measured and how many people took part. People who review medical evidence often collect these facts by hand from one paper after another, so a small model that does it reliably, with its mistakes measured openly, could save them a lot of work.
 
-Target fields come from the `ExtractedStudy` schema in medical-research-agent. After checking the labels in EBM-NLP 2.0, four are kept as lists of verbatim spans (population, intervention, control, outcomes) plus sample size as a number. Comparator is narrowed to placebo-type controls, and study design is dropped (99.6% of the abstracts are RCTs). The reasons are in [docs/data.md](docs/data.md).
+These facts follow PICO, the standard way to describe a clinical study: **P**opulation, **I**ntervention, **C**omparison and **O**utcome. This is a research project, not a tool for clinical use.
+
+In technical terms: fine-tune an open instruct model (1.5B to 3B parameters) with QLoRA on PubMed abstracts, and measure whether it beats prompting the same model and a larger hosted model. The test set is labelled by medical experts.
+
+The model extracts four lists of phrases copied from the abstract (population, intervention, control, outcomes) and the sample size as a number. The fields come from the `ExtractedStudy` schema of a separate project, medical-research-agent, after checking which ones the labels in the EBM-NLP 2.0 dataset support. Comparison is narrowed to placebo-type controls, and study design is dropped because 99.6% of the abstracts are randomised trials. The reasons are in [docs/data.md](docs/data.md).
 
 ```bash
 uv sync
