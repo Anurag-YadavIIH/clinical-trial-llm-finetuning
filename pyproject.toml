@@ -4,11 +4,16 @@ version = "0.1.0"
 description = "Fine-tune a small instruct model with QLoRA to extract PICO study data from PubMed abstracts, and measure whether it helps."
 readme = "README.md"
 requires-python = ">=3.10"
-# Phase 1 (data) needs only the standard library. Later phases add optional groups.
+# The data code needs only the standard library. Each later phase adds its own group, so a
+# training notebook never installs evaluation or serving packages, and the other way round.
 dependencies = []
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6"]
+eval = ["jsonschema>=4.18"]
+
+[tool.uv]
+default-groups = ["dev", "eval"]
 
 [build-system]
 requires = ["hatchling"]

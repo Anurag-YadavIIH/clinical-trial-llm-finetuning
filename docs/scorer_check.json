@@ -1,0 +1,2359 @@
+{
+  "split": "val",
+  "n_docs": 464,
+  "n_boot": 2000,
+  "seed": 0,
+  "systems": {
+    "perfect": {
+      "metrics": {
+        "json_valid": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.recall": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.recall": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.recall": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.recall": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "mean_field_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "population.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "invalid_reasons": {}
+    },
+    "no_overlaps": {
+      "metrics": {
+        "json_valid": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.recall": {
+          "value": 0.9414759997284269,
+          "ci": [
+            0.933767202223578,
+            0.9489168226798609
+          ]
+        },
+        "population.f1": {
+          "value": 0.9698559239054413,
+          "ci": [
+            0.965749342681858,
+            0.9737889392068066
+          ]
+        },
+        "intervention.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.recall": {
+          "value": 0.8727552591072345,
+          "ci": [
+            0.858633968382651,
+            0.8863480223770733
+          ]
+        },
+        "intervention.f1": {
+          "value": 0.932054794520548,
+          "ci": [
+            0.9239408974428875,
+            0.9397502601456815
+          ]
+        },
+        "control.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.recall": {
+          "value": 0.9320843091334895,
+          "ci": [
+            0.9039301310043668,
+            0.957286432160804
+          ]
+        },
+        "control.f1": {
+          "value": 0.9648484848484848,
+          "ci": [
+            0.9495412844036697,
+            0.9781771501925546
+          ]
+        },
+        "outcomes.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.recall": {
+          "value": 0.9118188251946213,
+          "ci": [
+            0.902362319900534,
+            0.9215281730221969
+          ]
+        },
+        "outcomes.f1": {
+          "value": 0.953875768120234,
+          "ci": [
+            0.9486755603398562,
+            0.9591617608945167
+          ]
+        },
+        "mean_field_f1": {
+          "value": 0.955158742848677,
+          "ci": [
+            0.9505846871589421,
+            0.9593084205850955
+          ]
+        },
+        "population.unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "population.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "invalid_reasons": {}
+    },
+    "longest_3": {
+      "metrics": {
+        "json_valid": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.recall": {
+          "value": 0.9093624821780162,
+          "ci": [
+            0.8975496816515531,
+            0.9203928123694107
+          ]
+        },
+        "population.f1": {
+          "value": 0.9525299576858799,
+          "ci": [
+            0.9460091509913574,
+            0.9585464040909586
+          ]
+        },
+        "intervention.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.recall": {
+          "value": 0.8305797845048742,
+          "ci": [
+            0.808989878944235,
+            0.8501852255393332
+          ]
+        },
+        "intervention.f1": {
+          "value": 0.9074499691686754,
+          "ci": [
+            0.8944106192748615,
+            0.9190271479889288
+          ]
+        },
+        "control.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.recall": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.recall": {
+          "value": 0.6654635527246993,
+          "ci": [
+            0.6465666274808105,
+            0.6840550471936019
+          ]
+        },
+        "outcomes.f1": {
+          "value": 0.79913313219734,
+          "ci": [
+            0.7853513082188904,
+            0.8123903649510118
+          ]
+        },
+        "mean_field_f1": {
+          "value": 0.9147782647629739,
+          "ci": [
+            0.9095029030812347,
+            0.9198274789609393
+          ]
+        },
+        "population.unique_f1": {
+          "value": 0.9778201764846172,
+          "ci": [
+            0.9734405114464344,
+            0.9817978157378886
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 0.9559449721585326,
+          "ci": [
+            0.9476552179656539,
+            0.9630001674200569
+          ]
+        },
+        "control.unique_f1": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 0.8630112730921324,
+          "ci": [
+            0.8515776284314842,
+            0.873416263533748
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 0.9491941054338205,
+          "ci": [
+            0.9453394964125317,
+            0.9527893201998849
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "population.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "invalid_reasons": {}
+    },
+    "longest_1": {
+      "metrics": {
+        "json_valid": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.recall": {
+          "value": 0.5720008147192613,
+          "ci": [
+            0.5526281968898599,
+            0.5919512364064556
+          ]
+        },
+        "population.f1": {
+          "value": 0.7277360283320377,
+          "ci": [
+            0.7118616008608559,
+            0.7436801113866771
+          ]
+        },
+        "intervention.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.recall": {
+          "value": 0.5229348383786557,
+          "ci": [
+            0.49270959902794653,
+            0.5523303352412101
+          ]
+        },
+        "intervention.f1": {
+          "value": 0.6867461761336837,
+          "ci": [
+            0.6601546601546602,
+            0.7116144324466684
+          ]
+        },
+        "control.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.recall": {
+          "value": 0.8711943793911007,
+          "ci": [
+            0.8232758620689655,
+            0.9145077720207254
+          ]
+        },
+        "control.f1": {
+          "value": 0.9311639549436797,
+          "ci": [
+            0.9030732860520094,
+            0.9553450608930988
+          ]
+        },
+        "outcomes.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.recall": {
+          "value": 0.3403397027600849,
+          "ci": [
+            0.32603422719310066,
+            0.35489195678271307
+          ]
+        },
+        "outcomes.f1": {
+          "value": 0.5078409630920323,
+          "ci": [
+            0.49174330572633507,
+            0.523867537933326
+          ]
+        },
+        "mean_field_f1": {
+          "value": 0.7133717806253583,
+          "ci": [
+            0.7011833228457284,
+            0.7237037339995747
+          ]
+        },
+        "population.unique_f1": {
+          "value": 0.8179812465526751,
+          "ci": [
+            0.8041727035641842,
+            0.8315223356382395
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 0.8140638080178588,
+          "ci": [
+            0.7961662554564434,
+            0.8306483300589391
+          ]
+        },
+        "control.unique_f1": {
+          "value": 0.9798115746971736,
+          "ci": [
+            0.9652173913043478,
+            0.9916567342073898
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 0.6256688307055718,
+          "ci": [
+            0.6086573734409391,
+            0.642120169937285
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 0.8093813649933198,
+          "ci": [
+            0.8008967511066384,
+            0.8169279229365995
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "population.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "invalid_reasons": {}
+    },
+    "always_empty": {
+      "metrics": {
+        "json_valid": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.precision": {
+          "value": null,
+          "ci": null
+        },
+        "population.recall": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "population.f1": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.precision": {
+          "value": null,
+          "ci": null
+        },
+        "intervention.recall": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.f1": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.precision": {
+          "value": null,
+          "ci": null
+        },
+        "control.recall": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.f1": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.precision": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.recall": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.f1": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_field_f1": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "population.unique_f1": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.unique_f1": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.missed": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": null,
+          "ci": null
+        },
+        "population.hallucinated": {
+          "value": null,
+          "ci": null
+        },
+        "intervention.hallucinated": {
+          "value": null,
+          "ci": null
+        },
+        "control.hallucinated": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.hallucinated": {
+          "value": null,
+          "ci": null
+        },
+        "hallucinated": {
+          "value": null,
+          "ci": null
+        }
+      },
+      "invalid_reasons": {}
+    },
+    "shuffled": {
+      "metrics": {
+        "json_valid": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.precision": {
+          "value": 0.08622445515649399,
+          "ci": [
+            0.07919930374238468,
+            0.09408849557522124
+          ]
+        },
+        "population.recall": {
+          "value": 0.08622445515649399,
+          "ci": [
+            0.07902978609982009,
+            0.0939963614311704
+          ]
+        },
+        "population.f1": {
+          "value": 0.08622445515649399,
+          "ci": [
+            0.08021354688021355,
+            0.09274095654285021
+          ]
+        },
+        "intervention.precision": {
+          "value": 0.03304258594150847,
+          "ci": [
+            0.028529930490714804,
+            0.037658262092847096
+          ]
+        },
+        "intervention.recall": {
+          "value": 0.03304258594150847,
+          "ci": [
+            0.028398413029860094,
+            0.037815126050420166
+          ]
+        },
+        "intervention.f1": {
+          "value": 0.03304258594150847,
+          "ci": [
+            0.028794823402534375,
+            0.037522460627840606
+          ]
+        },
+        "control.precision": {
+          "value": 0.0468384074941452,
+          "ci": [
+            0.023404255319148935,
+            0.078125
+          ]
+        },
+        "control.recall": {
+          "value": 0.0468384074941452,
+          "ci": [
+            0.024096385542168676,
+            0.07710843373493977
+          ]
+        },
+        "control.f1": {
+          "value": 0.0468384074941452,
+          "ci": [
+            0.02418379685610641,
+            0.07608695652173914
+          ]
+        },
+        "outcomes.precision": {
+          "value": 0.06532200990799716,
+          "ci": [
+            0.05956844711708525,
+            0.0709874401498855
+          ]
+        },
+        "outcomes.recall": {
+          "value": 0.06532200990799716,
+          "ci": [
+            0.05955126860977144,
+            0.0710184988305337
+          ]
+        },
+        "outcomes.f1": {
+          "value": 0.06532200990799716,
+          "ci": [
+            0.06010792266733374,
+            0.07029605724708854
+          ]
+        },
+        "mean_field_f1": {
+          "value": 0.057856864625036204,
+          "ci": [
+            0.05144602598292008,
+            0.06539854295540296
+          ]
+        },
+        "population.unique_f1": {
+          "value": 0.09379374708352776,
+          "ci": [
+            0.088050907376856,
+            0.10000893734918223
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 0.04423529411764706,
+          "ci": [
+            0.03876681427019801,
+            0.04957772912105098
+          ]
+        },
+        "control.unique_f1": {
+          "value": 0.05013192612137203,
+          "ci": [
+            0.0267022696929239,
+            0.07971014492753623
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 0.07267441860465117,
+          "ci": [
+            0.06742301458670989,
+            0.07782887754586344
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 0.0652088464817995,
+          "ci": [
+            0.05858876348475467,
+            0.07303672491324828
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 0.0021598272138228943,
+          "ci": [
+            0.0,
+            0.006493506493506494
+          ]
+        },
+        "control.left_empty": {
+          "value": 0.7035928143712575,
+          "ci": [
+            0.6555891238670695,
+            0.7507246376811594
+          ]
+        },
+        "control.invented": {
+          "value": 0.2964071856287425,
+          "ci": [
+            0.25,
+            0.3445121951219512
+          ]
+        },
+        "control.missed": {
+          "value": 0.7615384615384615,
+          "ci": [
+            0.6870748299319728,
+            0.8308823529411765
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 0.007633587786259542,
+          "ci": [
+            0.0,
+            0.019305019305019305
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": 0.9580152671755725,
+          "ci": [
+            0.9306569343065694,
+            0.980544747081712
+          ]
+        },
+        "population.hallucinated": {
+          "value": 0.9918952618453866,
+          "ci": [
+            0.9873257287705957,
+            0.9962264150943396
+          ]
+        },
+        "intervention.hallucinated": {
+          "value": 0.9921836834391793,
+          "ci": [
+            0.9876718824087245,
+            0.9960238568588469
+          ]
+        },
+        "control.hallucinated": {
+          "value": 0.8666666666666667,
+          "ci": [
+            0.8068965517241379,
+            0.9217877094972067
+          ]
+        },
+        "outcomes.hallucinated": {
+          "value": 0.9896440129449838,
+          "ci": [
+            0.9851288830138797,
+            0.9938130901986324
+          ]
+        },
+        "hallucinated": {
+          "value": 0.9879814653924124,
+          "ci": [
+            0.9848968922451351,
+            0.991144018583043
+          ]
+        }
+      },
+      "invalid_reasons": {}
+    },
+    "copy_abstract": {
+      "metrics": {
+        "json_valid": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.precision": {
+          "value": 0.12578030930564213,
+          "ci": [
+            0.11889194171043022,
+            0.1337532480347334
+          ]
+        },
+        "population.recall": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.f1": {
+          "value": 0.2234544489114769,
+          "ci": [
+            0.21251729014811246,
+            0.2359477218990702
+          ]
+        },
+        "intervention.precision": {
+          "value": 0.08321875987395497,
+          "ci": [
+            0.07744088035588854,
+            0.08939388634055814
+          ]
+        },
+        "intervention.recall": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.f1": {
+          "value": 0.15365088374879776,
+          "ci": [
+            0.14374966045526158,
+            0.16411673952172795
+          ]
+        },
+        "control.precision": {
+          "value": 0.003646424881085559,
+          "ci": [
+            0.002845234884145864,
+            0.004560709061182343
+          ]
+        },
+        "control.recall": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.f1": {
+          "value": 0.00726635354979239,
+          "ci": [
+            0.005674324980912057,
+            0.009080006852835361
+          ]
+        },
+        "outcomes.precision": {
+          "value": 0.12066506690805373,
+          "ci": [
+            0.11454483230663928,
+            0.12675344795648585
+          ]
+        },
+        "outcomes.recall": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.f1": {
+          "value": 0.21534545953318956,
+          "ci": [
+            0.2055454908342801,
+            0.22498879091316695
+          ]
+        },
+        "mean_field_f1": {
+          "value": 0.14992928643581416,
+          "ci": [
+            0.14568222714460616,
+            0.1545613151851391
+          ]
+        },
+        "population.unique_f1": {
+          "value": 0.3077784799218705,
+          "ci": [
+            0.29462211144438344,
+            0.32199160712260405
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 0.19528856757750276,
+          "ci": [
+            0.18332811031024757,
+            0.20729013800566254
+          ]
+        },
+        "control.unique_f1": {
+          "value": 0.012784186736827902,
+          "ci": [
+            0.010028605081608615,
+            0.01588965144190135
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 0.28104165146983734,
+          "ci": [
+            0.2707106889616395,
+            0.29143462876423953
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 0.19922322142650964,
+          "ci": [
+            0.19424971116954992,
+            0.20446565150071008
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.left_empty": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.invented": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": null,
+          "ci": null
+        },
+        "population.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "invalid_reasons": {}
+    },
+    "half_invalid": {
+      "metrics": {
+        "json_valid": {
+          "value": 0.5,
+          "ci": [
+            0.4525862068965517,
+            0.5431034482758621
+          ]
+        },
+        "population.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.recall": {
+          "value": 0.517618304026071,
+          "ci": [
+            0.4617739179954442,
+            0.5705954994511526
+          ]
+        },
+        "population.f1": {
+          "value": 0.6821455733011229,
+          "ci": [
+            0.6317993669345021,
+            0.7265976499366619
+          ]
+        },
+        "intervention.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "intervention.recall": {
+          "value": 0.4779887121600821,
+          "ci": [
+            0.4217999582376279,
+            0.5353792822185971
+          ]
+        },
+        "intervention.f1": {
+          "value": 0.6468096924251892,
+          "ci": [
+            0.5933323542370392,
+            0.6973902649578325
+          ]
+        },
+        "control.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "control.recall": {
+          "value": 0.5199063231850117,
+          "ci": [
+            0.392018779342723,
+            0.6437054631828979
+          ]
+        },
+        "control.f1": {
+          "value": 0.6841294298921418,
+          "ci": [
+            0.5632377740303541,
+            0.7832369942196532
+          ]
+        },
+        "outcomes.precision": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "outcomes.recall": {
+          "value": 0.5020523708421798,
+          "ci": [
+            0.4483047885354771,
+            0.5550989658242587
+          ]
+        },
+        "outcomes.f1": {
+          "value": 0.6684885035808519,
+          "ci": [
+            0.6190752003089102,
+            0.7139082180921342
+          ]
+        },
+        "mean_field_f1": {
+          "value": 0.6703932997998264,
+          "ci": [
+            0.6161327445405764,
+            0.7161246001140038
+          ]
+        },
+        "population.unique_f1": {
+          "value": 0.6808248691905202,
+          "ci": [
+            0.6322538860103627,
+            0.7230230764667497
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 0.6571879936808847,
+          "ci": [
+            0.6038107752956636,
+            0.7065281317388747
+          ]
+        },
+        "control.unique_f1": {
+          "value": 0.6863084922010398,
+          "ci": [
+            0.5681063122923588,
+            0.7875
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 0.6645407279029463,
+          "ci": [
+            0.6163004961020553,
+            0.7079658026869318
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 0.6722155207438477,
+          "ci": [
+            0.6189065811983024,
+            0.717007849770064
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 0.5,
+          "ci": [
+            0.45905172413793105,
+            0.5474137931034483
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 0.5010799136069114,
+          "ci": [
+            0.45905172413793105,
+            0.5485961123110151
+          ]
+        },
+        "control.left_empty": {
+          "value": 0.5089820359281437,
+          "ci": [
+            0.45288753799392095,
+            0.5607476635514018
+          ]
+        },
+        "control.invented": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.missed": {
+          "value": 0.5230769230769231,
+          "ci": [
+            0.4369747899159664,
+            0.6097560975609756
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 0.5,
+          "ci": [
+            0.45905172413793105,
+            0.5474137931034483
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 0.4732824427480916,
+          "ci": [
+            0.41379310344827586,
+            0.5330739299610895
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "population.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "invalid_reasons": {
+        "not_json": 232
+      }
+    }
+  },
+  "perfect_minus_half_invalid": {
+    "json_valid": {
+      "value": 0.5,
+      "ci": [
+        0.45905172413793105,
+        0.5474137931034483
+      ]
+    },
+    "population.precision": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "population.recall": {
+      "value": 0.482381695973929,
+      "ci": [
+        0.4295405488744989,
+        0.5384667942060672
+      ]
+    },
+    "population.f1": {
+      "value": 0.3178544266988771,
+      "ci": [
+        0.2735126644413901,
+        0.36842597354027395
+      ]
+    },
+    "intervention.precision": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "intervention.recall": {
+      "value": 0.5220112878399179,
+      "ci": [
+        0.4650966311120498,
+        0.5782657087928766
+      ]
+    },
+    "intervention.f1": {
+      "value": 0.35319030757481085,
+      "ci": [
+        0.3030136232282923,
+        0.4067326168955946
+      ]
+    },
+    "control.precision": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "control.recall": {
+      "value": 0.48009367681498827,
+      "ci": [
+        0.35654008438818563,
+        0.6081632653061224
+      ]
+    },
+    "control.f1": {
+      "value": 0.31587057010785824,
+      "ci": [
+        0.21694480102695768,
+        0.4369501466275659
+      ]
+    },
+    "outcomes.precision": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "outcomes.recall": {
+      "value": 0.4979476291578202,
+      "ci": [
+        0.4455162558056449,
+        0.5518631124938131
+      ]
+    },
+    "outcomes.f1": {
+      "value": 0.3315114964191481,
+      "ci": [
+        0.2866007814295565,
+        0.3810849079634784
+      ]
+    },
+    "mean_field_f1": {
+      "value": 0.3296067002001736,
+      "ci": [
+        0.28394812445744044,
+        0.3839291689520703
+      ]
+    },
+    "population.unique_f1": {
+      "value": 0.3191751308094798,
+      "ci": [
+        0.2770412517780939,
+        0.3680965836116106
+      ]
+    },
+    "intervention.unique_f1": {
+      "value": 0.34281200631911535,
+      "ci": [
+        0.29351225910604384,
+        0.39634418189924203
+      ]
+    },
+    "control.unique_f1": {
+      "value": 0.31369150779896016,
+      "ci": [
+        0.21262458471760792,
+        0.4319526627218935
+      ]
+    },
+    "outcomes.unique_f1": {
+      "value": 0.33545927209705373,
+      "ci": [
+        0.2920673076923077,
+        0.38380382092956944
+      ]
+    },
+    "mean_unique_f1": {
+      "value": 0.3277844792561523,
+      "ci": [
+        0.28316868452767296,
+        0.3820010941823129
+      ]
+    },
+    "population.left_empty": {
+      "value": null,
+      "ci": null
+    },
+    "population.invented": {
+      "value": null,
+      "ci": null
+    },
+    "population.missed": {
+      "value": -0.5,
+      "ci": [
+        -0.5474137931034483,
+        -0.45689655172413796
+      ]
+    },
+    "intervention.left_empty": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "undefined_resamples": 744
+    },
+    "intervention.invented": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "undefined_resamples": 744
+    },
+    "intervention.missed": {
+      "value": -0.5010799136069114,
+      "ci": [
+        -0.5476190476190477,
+        -0.4588744588744589
+      ]
+    },
+    "control.left_empty": {
+      "value": 0.49101796407185627,
+      "ci": [
+        0.43952802359882004,
+        0.5471698113207547
+      ]
+    },
+    "control.invented": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "control.missed": {
+      "value": -0.5230769230769231,
+      "ci": [
+        -0.6097560975609756,
+        -0.4365079365079365
+      ]
+    },
+    "outcomes.left_empty": {
+      "value": null,
+      "ci": null
+    },
+    "outcomes.invented": {
+      "value": null,
+      "ci": null
+    },
+    "outcomes.missed": {
+      "value": -0.5,
+      "ci": [
+        -0.5474137931034483,
+        -0.45689655172413796
+      ]
+    },
+    "sample_size.accuracy": {
+      "value": 0.5267175572519084,
+      "ci": [
+        0.4669260700389105,
+        0.5863453815261044
+      ]
+    },
+    "sample_size.expert_null_kept": {
+      "value": null,
+      "ci": null
+    },
+    "sample_size.not_found": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "population.hallucinated": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "intervention.hallucinated": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "control.hallucinated": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "outcomes.hallucinated": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "hallucinated": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

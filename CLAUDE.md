@@ -28,7 +28,9 @@ before starting any phase.
    overlap, sample-size accuracy, hallucinated-value rate, bootstrap 95%
    confidence intervals.
 3. Baselines: the base model zero-shot and few-shot, plus a larger hosted
-   model, all on the same test set.
+   model, all on the same test set. Zero-shot and few-shot prompts must state
+   the labelling convention (copy every distinct mention verbatim). Few-shot
+   is the main baseline that fine-tuning must beat. See docs/evaluation.md.
 4. Training: QLoRA with transformers, peft, trl and bitsandbytes, in a
    notebook for one free T4. Save checkpoints, resume after disconnects, log
    to MLflow.

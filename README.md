@@ -15,7 +15,7 @@ uv run python scripts/build_dataset.py   # needs the EBM-NLP archive, see docs/d
 | Phase | State |
 | --- | --- |
 | 1. Data: dataset choice, field check, PMID splits, locked test set | done, see [docs/data.md](docs/data.md) |
-| 2. Evaluation | not started |
+| 2. Evaluation: scorer, metric definitions, checks on validation | done, see [docs/evaluation.md](docs/evaluation.md) |
 | 3. Baselines | not started |
 | 4. QLoRA training | not started |
 | 5. Ablation | not started |
@@ -26,7 +26,7 @@ uv run python scripts/build_dataset.py   # needs the EBM-NLP archive, see docs/d
 
 No model has been run yet. This table stays empty until a run produces numbers.
 
-| Model | JSON valid | Field F1 | Hallucinated values |
+| Model | JSON valid | Mean field F1 | Hallucinated values |
 | --- | --- | --- | --- |
 | | | | |
 
