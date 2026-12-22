@@ -22,7 +22,7 @@ from pico_extract.evaluation.schema import SCHEMA, parse_output
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from generate_hf import check_same_run, drop_partial_line, read_jsonl  # noqa: E402
-from run_groq import DailyLimit, api_key, ask  # noqa: E402
+from run_groq import DailyLimit, api_key, ask, output_row  # noqa: E402
 
 
 def rec(pmid="1", control=(), text="We gave drug X to 65 older patients with asthma.", size=65, **target):
@@ -165,6 +165,14 @@ def test_daily_limit_and_other_errors_stop_the_run():
     with pytest.raises(SystemExit, match="401"):
         ask({}, "k", send, waits.append)
     assert waits == []
+
+
+def test_saved_line_keeps_the_answer_and_when_it_was_given():
+    res = {"model": "m-1", "created": 1_800_000_000, "choices": [{"message": {"content": None}}]}
+    row = output_row("7", res)
+    assert (row["pmid"], row["output"], row["served_model"]) == ("7", "", "m-1")
+    assert row["created_utc"] == "2027-01-15T08:00:00+00:00"
+    assert output_row("7", res | {"created": None})["created_utc"].endswith("+00:00")
 
 
 def test_key_is_read_from_env_file(tmp_path, monkeypatch):

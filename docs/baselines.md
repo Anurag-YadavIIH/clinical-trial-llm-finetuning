@@ -47,7 +47,9 @@ by hand would swap a rule for an opinion, so they stay.
 
 **Second example set (added after the first run had started, before any score was seen).** To measure how much the
 few-shot score depends on the three examples, the next three documents by the same rule are run on validation only
-(`splits/fewshot_set2_pmids.txt`, prompt hash `f6632cfbfa63f614`). They are noisy too. Set 1 stays the baseline
+(`splits/fewshot_set2_pmids.txt`, prompt hash `f6632cfbfa63f614`). They are noisy too: 11714591 is an
+observational study and lists "abstinence" as both intervention and outcome. Similar scores would therefore show that
+the result is stable across two noisy sets, not that cleaner examples could not do better. Set 1 stays the baseline
 whatever the result; set 2 is never run on the test set and is not used to pick the better one.
 
 ## Generation
@@ -66,7 +68,7 @@ whatever the result; set 2 is never run on the test set and is not used to pick 
   current script store it for every document. The first two runs were made with an earlier copy that did not; their logs
   show whether it was halved.
 - transformers is pinned to 5.20.2 in the notebook, the version Kaggle had for the first runs.
-- A hosted model can change without notice, so its run date and served model name are stored.
+- A hosted model can change without notice, so the time of every answer and the served model name are stored.
 
 ## Rules
 
@@ -90,7 +92,7 @@ nothing was changed because of it.
 ```bash
 uv run python scripts/build_prompts.py
 # on a GPU, see notebooks/phase3_baselines.ipynb
-python generate_hf.py --prompts val_few_shot.jsonl --out qwen_val_few_shot.jsonl
+python generate_hf.py --prompts val_few_shot.jsonl --out qwen_val_few_shot.jsonl --batch-size 8
 # hosted model, needs GROQ_API_KEY in .env
 uv run python scripts/run_groq.py --prompts outputs/phase3/prompts/val_few_shot.jsonl \
     --out outputs/phase3/hosted_val_few_shot.jsonl --limit 5

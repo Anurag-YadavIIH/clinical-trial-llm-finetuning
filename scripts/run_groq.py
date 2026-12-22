@@ -19,6 +19,7 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from datetime import datetime, timezone
 from pathlib import Path
 
 from generate_hf import check_same_run, drop_partial_line, read_jsonl
@@ -83,6 +84,23 @@ def ask(
     raise DailyLimit(f"no answer after {tries} tries")
 
 
+def output_row(pmid: str, res: dict) -> dict:
+    """One saved line. The server's own time is kept, because a hosted model can change without notice."""
+    choice, usage = res["choices"][0], res.get("usage") or {}
+    created = res.get("created")
+    when = datetime.fromtimestamp(created, timezone.utc) if created else datetime.now(timezone.utc)
+    return {
+        "pmid": pmid,
+        "output": choice["message"].get("content") or "",
+        "finish": choice.get("finish_reason"),
+        "prompt_tokens": usage.get("prompt_tokens"),
+        "output_tokens": usage.get("completion_tokens"),
+        "served_model": res.get("model"),
+        "system_fingerprint": res.get("system_fingerprint"),
+        "created_utc": when.isoformat(timespec="seconds"),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompts", type=Path, required=True)
@@ -123,16 +141,7 @@ def main() -> None:
                 res = ask(body, key)
             except DailyLimit as e:
                 raise SystemExit(f"{e}. {n - 1} new answers saved; run the same command again later.") from e
-            choice, usage = res["choices"][0], res.get("usage", {})
-            row = {
-                "pmid": r["pmid"],
-                "output": choice["message"].get("content") or "",
-                "finish": choice.get("finish_reason"),
-                "prompt_tokens": usage.get("prompt_tokens"),
-                "output_tokens": usage.get("completion_tokens"),
-                "served_model": res.get("model"),
-                "system_fingerprint": res.get("system_fingerprint"),
-            }
+            row = output_row(r["pmid"], res)
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             f.flush()
             print(f"{n}/{len(todo)} finish={row['finish']}", flush=True)
