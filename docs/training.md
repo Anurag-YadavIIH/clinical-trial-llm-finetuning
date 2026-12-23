@@ -1,7 +1,8 @@
-# Training plan: QLoRA on Qwen3-1.7B
+# Training: QLoRA on Qwen3-1.7B
 
-Phase 4 of the project. The full run was started on 23 December 2026. Until its results are added here, no number below is a
-result of the trained model.
+Phase 4 of the project. Training is finished, and epoch 2 was chosen on validation. The plan below was written before the run and
+is unchanged; the [validation results](#results-on-validation) come after it. No system has been run on the test
+set yet: see [final_test.md](final_test.md).
 
 **Goal.** Fine-tune the baseline model on the 3,966 crowd-labelled training documents and find out whether it
 beats prompting the same model.
@@ -191,12 +192,80 @@ trial only, not the training code, and the full run was started from `7fb25c4`.
 
 **After a stop**, MLflow can show the steps since the last complete checkpoint twice, because they were run twice.
 
+## Results on validation
+
+**These are validation scores against crowd labels, not the final result.** The final result comes from the test set.
+
+**The run.** All 744 steps finished in 4 h 47 min on a Kaggle T4 (the trial had estimated 4.8 hours). The three epoch
+checkpoints were then merged and run on the 464 validation documents, with the settings of the zero-shot baseline. All
+numbers with their intervals: `docs/training_val.json`. Brackets are 95% bootstrap intervals.
+
+| Metric | Few-shot (baseline) | Epoch 1 | **Epoch 2 (chosen)** | Epoch 3 |
+| --- | --- | --- | --- | --- |
+| Checkpoint | none | 248 | 496 | 744 |
+| Validation loss, from the Kaggle log | none | 0.248 | 0.233 | 0.236 |
+| **Mean field F1** | 0.475 [0.450, 0.502] | 0.593 [0.572, 0.615] | **0.619 [0.597, 0.642]** | 0.622 [0.601, 0.643] |
+| Mean unique-token F1 | 0.525 [0.498, 0.551] | 0.612 [0.590, 0.634] | 0.637 [0.614, 0.661] | 0.635 [0.613, 0.657] |
+| Population F1 | 0.581 [0.560, 0.600] | 0.726 [0.706, 0.745] | 0.759 [0.741, 0.777] | 0.771 [0.752, 0.789] |
+| Intervention F1 | 0.497 [0.472, 0.520] | 0.592 [0.566, 0.618] | 0.627 [0.602, 0.652] | 0.623 [0.596, 0.647] |
+| Control F1 | 0.298 [0.203, 0.396] | 0.341 [0.270, 0.419] | 0.372 [0.294, 0.456] | 0.379 [0.303, 0.456] |
+| Outcomes F1 | 0.525 [0.506, 0.546] | 0.714 [0.695, 0.733] | 0.718 [0.698, 0.736] | 0.717 [0.699, 0.735] |
+| JSON valid | 0.989 [0.978, 0.998] | 0.991 [0.983, 0.998] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Hallucinated values | 0.157 [0.144, 0.170] | 0.006 [0.004, 0.008] | 0.004 [0.002, 0.006] | 0.003 [0.001, 0.004] |
+| Control left empty | 0.913 [0.882, 0.942] | 0.904 [0.871, 0.936] | 0.880 [0.846, 0.914] | 0.874 [0.838, 0.908] |
+| Control missed | 0.585 [0.500, 0.670] | 0.438 [0.355, 0.522] | 0.423 [0.338, 0.507] | 0.423 [0.341, 0.509] |
+| Sample size accuracy | 0.870 [0.830, 0.909] | 0.969 [0.947, 0.989] | 0.973 [0.951, 0.992] | 0.977 [0.957, 0.993] |
+| Outputs that hit the token limit | 3 | 1 | 0 | 0 |
+
+| Paired difference | Mean field F1 | Mean unique-token F1 |
+| --- | --- | --- |
+| Epoch 1 minus few-shot | +0.118 [+0.085, +0.150] | +0.087 [+0.054, +0.121] |
+| Epoch 1 minus zero-shot | +0.130 [+0.101, +0.161] | +0.084 [+0.052, +0.116] |
+| Epoch 2 minus few-shot | +0.144 [+0.110, +0.178] | +0.112 [+0.078, +0.148] |
+| Epoch 2 minus zero-shot | +0.156 [+0.128, +0.186] | +0.109 [+0.080, +0.139] |
+| Epoch 3 minus few-shot | +0.147 [+0.115, +0.179] | +0.111 [+0.079, +0.144] |
+| Epoch 3 minus zero-shot | +0.159 [+0.131, +0.189] | +0.107 [+0.078, +0.139] |
+
+**Why epoch 2.** Epoch 3 has the highest mean field F1, but only by 0.003. The rule above takes the earlier epoch when two
+agree to within 0.005. Validation loss does not decide, but it is also lowest at epoch 2.
+
+**What this shows**
+
+1. **Epoch 2 beats both baselines on validation**, on both averages. By the rule of this project, that does not yet show that
+   fine-tuning helps: the test set decides.
+2. **Most of the gain is in finding more, not in being more precise.** Against few-shot, recall rises by 0.208 for intervention
+   and 0.295 for outcomes, while precision hardly moves (+0.011 [-0.020, +0.043] and -0.001 [-0.028, +0.024]). For
+   population both rise.
+
+**Limits**
+
+- **The score of epoch 2 is slightly too good**, because it was picked on the same documents.
+- **The gain may be smaller on the test set.** The model learned from crowd labels, and validation is scored
+  against crowd labels too. The test labels come from experts.
+- **Part of the gain can still be style.** Unique-token F1 removes the effect of repeated words, not all of style.
+- **Control is still weak, and its gain is not shown**: +0.074 [-0.054, +0.199] over few-shot. The model misses 42% of the labelled
+  controls. It also names a control in 40 of the 334 documents without one, against 27 for few-shot.
+- **Few hallucinated values means faithful copying, not correct answers.** A real phrase in the wrong field does not count as
+  hallucinated.
+- **Sample size is only half checked.** Accuracy covers the 262 documents with a label. In 154 of the 202 documents with a null
+  crowd label the model gives a number, and validation cannot show whether that is wrong. "Expert null kept" on the test
+  set will.
+- **The output files do not say which checkpoint made them.** The epoch numbers rest on the file names and on the Kaggle log, which
+  shows checkpoints 248, 496 and 744 run in that order. The count of outputs that hit the token limit (1, 0, 0) matches the
+  log. It confirms epoch 1, but cannot tell epochs 2 and 3 apart. The final test loads checkpoint 496 by name.
+- **One run with one seed.** Another run could score a little differently, and the intervals do not cover that.
+
+## Commands
+
 ```bash
 uv run python scripts/build_training_upload.py
 uv run --group train pytest tests/test_training_torch.py   # needs the Qwen3 tokenizer in the local cache
 # on Kaggle, through the notebook
 python train_qlora.py trial --out /kaggle/working/trial
 python train_qlora.py train --out /kaggle/working/run
+# scores of a candidate, on the laptop
+uv run python scripts/evaluate.py outputs/phase4/tuned_val_epoch2.jsonl \
+    --compare outputs/phase3/qwen_val_few_shot.jsonl --out outputs/phase4/val_epoch2_vs_few_shot.json
 ```
 
 The adapter is trained on data without a stated licence, so it is not published.
