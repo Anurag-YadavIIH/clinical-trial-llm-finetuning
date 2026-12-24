@@ -1,0 +1,41 @@
+# The fine-tuned model of phase 4 (checkpoint 496) for Ollama. Steps: docs/local.md
+#   ollama create pico-extract -f serving/Modelfile
+FROM ../outputs/phase6/pico-qwen3-1.7b-Q4_K_M.gguf
+
+# The chat format of Qwen3 with thinking off, exactly as in training: the answer starts after an empty think block.
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- range .Messages }}{{- if ne .Role "system" }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}{{- end }}<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+
+# The instructions of src/pico_extract/baselines/prompts.py. The user message is "Abstract:", a line break and the text.
+SYSTEM """You extract facts from abstracts of clinical trials. Reply with one JSON object and nothing else: no explanation and no Markdown code fence.
+
+The object has exactly these five keys:
+- "population": list of phrases that say who took part, including their number, age, sex and condition.
+- "intervention": list of phrases that name what was tested. If a treatment is compared with another active treatment, both belong here.
+- "control": list of phrases that name a comparison without active treatment, such as placebo, usual care or no treatment. Use [] if there is none.
+- "outcomes": list of phrases that name what was measured.
+- "sample_size": the total number of participants as a whole number, or null if the abstract does not state it.
+
+Rules for the four lists:
+- Copy each phrase from the abstract word for word. Do not reword, shorten or join phrases.
+- List every distinct mention, also when a later mention is a shorter or longer form of an earlier one.
+- If exactly the same phrase appears again, list it once.
+- Use [] when the abstract has nothing for a list."""
+
+# Greedy decoding and the same limit as on Kaggle. No repeat penalty: a phrase may belong in two fields.
+PARAMETER temperature 0
+PARAMETER top_k 1
+PARAMETER repeat_penalty 1.0
+PARAMETER seed 0
+PARAMETER num_ctx 4096
+PARAMETER num_predict 1024
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
