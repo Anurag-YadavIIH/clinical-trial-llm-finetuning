@@ -2,17 +2,8 @@
 #   ollama create pico-extract -f serving/Modelfile
 FROM ../outputs/phase6/pico-qwen3-1.7b-Q4_K_M.gguf
 
-# The chat format of Qwen3 with thinking off, exactly as in training: the answer starts after an empty think block.
-TEMPLATE """{{- if .System }}<|im_start|>system
-{{ .System }}<|im_end|>
-{{ end }}{{- range .Messages }}{{- if ne .Role "system" }}<|im_start|>{{ .Role }}
-{{ .Content }}<|im_end|>
-{{ end }}{{- end }}<|im_start|>assistant
-<think>
-
-</think>
-
-"""
+# The chat format comes from the GGUF file: Ollama 0.40 uses the template stored there and ignores a TEMPLATE here. That
+# template turns thinking on unless the request says "think": false, so every request must say it, as in training.
 
 # The instructions of src/pico_extract/baselines/prompts.py. The user message is "Abstract:", a line break and the text.
 SYSTEM """You extract facts from abstracts of clinical trials. Reply with one JSON object and nothing else: no explanation and no Markdown code fence.

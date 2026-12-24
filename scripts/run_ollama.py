@@ -22,6 +22,7 @@ from generate_hf import check_same_run, drop_partial_line, read_jsonl
 
 URL = "http://localhost:11434/api/"
 MODEL = "pico-extract"
+UNLOAD_EVERY = 10  # Ollama keeps past prompts in RAM, up to 8 GB; on the 8 GB laptop this crashed the model
 
 
 def call(name: str, body: dict | None = None) -> dict:
@@ -43,8 +44,14 @@ def find(models: list[dict], model: str) -> dict:
     raise SystemExit(f"STOP: Ollama has no model {model}. Create it with serving/Modelfile.")
 
 
+def request(model: str, messages: list[dict]) -> dict:
+    """Thinking must be off, as in training. Ollama turns it on for this model when nothing is said."""
+    return {"model": model, "messages": messages, "stream": False, "think": False}
+
+
 def output_row(pmid: str, res: dict) -> dict:
-    """One saved line. Ollama reports times in nanoseconds."""
+    """One saved line. Ollama reports times in nanoseconds. Loading the model is not part of the total."""
+    total = res.get("total_duration", 0) - res.get("load_duration", 0)
     return {
         "pmid": pmid,
         "output": res["message"]["content"],
@@ -53,7 +60,7 @@ def output_row(pmid: str, res: dict) -> dict:
         "output_tokens": res.get("eval_count"),
         "prompt_seconds": round(res.get("prompt_eval_duration", 0) / 1e9, 3),
         "output_seconds": round(res.get("eval_duration", 0) / 1e9, 3),
-        "total_seconds": round(res.get("total_duration", 0) / 1e9, 3),
+        "total_seconds": round(total / 1e9, 3),
     }
 
 
@@ -62,7 +69,7 @@ def check_tokens(row: dict, expected: dict[str, int]) -> None:
     if want != row["prompt_tokens"]:
         raise SystemExit(
             f"STOP: the prompt of {row['pmid']} has {row['prompt_tokens']} tokens here and {want} in the "
-            "reference. The answer was not saved. Check the template in serving/Modelfile."
+            "reference. The answer was not saved. Check the chat format."
         )
 
 
@@ -96,6 +103,7 @@ def main() -> None:
         "ollama": call("version")["version"],
         "model": args.model,
         "digest": find(call("tags")["models"], args.model)["digest"],
+        "thinking": False,
         "prompts_sha256": hashlib.sha256(args.prompts.read_bytes()).hexdigest(),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -109,7 +117,9 @@ def main() -> None:
 
     with args.out.open("a", encoding="utf-8", newline="\n") as f:
         for n, r in enumerate(todo, 1):
-            res = call("chat", {"model": args.model, "messages": r["messages"], "stream": False})
+            if n % UNLOAD_EVERY == 0:
+                call("generate", {"model": args.model, "keep_alive": 0})
+            res = call("chat", request(args.model, r["messages"]))
             row = output_row(r["pmid"], res)
             check_tokens(row, expected)
             f.write(json.dumps(row, ensure_ascii=False) + "\n")

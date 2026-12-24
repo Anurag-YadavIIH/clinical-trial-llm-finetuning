@@ -24,7 +24,7 @@ uv run python scripts/build_dataset.py   # needs the EBM-NLP archive, see docs/d
 | 4. QLoRA training | done, epoch 2 chosen on validation, see [docs/training.md](docs/training.md) |
 | Final test of phases 3 and 4, against expert labels | planned, not run, see [docs/final_test.md](docs/final_test.md) |
 | 5. Ablation: LoRA rank and training-set size | planned, not run, see [docs/experiments.md](docs/experiments.md) |
-| 6. Serving with Ollama | model converted, not scored yet, see [docs/local.md](docs/local.md) |
+| 6. Serving with Ollama | done, 4-bit version runs on a GTX 1050, see [docs/local.md](docs/local.md) |
 | 7. Integration into medical-research-agent | not started |
 
 ## Results

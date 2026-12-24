@@ -10,7 +10,7 @@ from pico_extract.baselines.prompts import SYSTEM
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from run_ollama import check_tokens, find, output_row, summary  # noqa: E402
+from run_ollama import check_tokens, find, output_row, request, summary  # noqa: E402
 
 MODELFILE = (ROOT / "serving/Modelfile").read_text(encoding="utf-8")
 
@@ -24,7 +24,8 @@ def answer(seconds=2, reason="stop"):
         "eval_count": 40,
         "prompt_eval_duration": 0,
         "eval_duration": ns,
-        "total_duration": ns,
+        "load_duration": 5 * 10**9,
+        "total_duration": ns + 5 * 10**9,
     }
 
 
@@ -32,9 +33,8 @@ def test_modelfile_has_the_instructions_of_the_prompt():
     assert re.search(r'^SYSTEM """(.*?)"""', MODELFILE, re.S | re.M).group(1) == SYSTEM
 
 
-def test_modelfile_starts_the_answer_after_an_empty_think_block():
-    template = re.search(r'^TEMPLATE """(.*?)"""', MODELFILE, re.S | re.M).group(1)
-    assert template.endswith("<|im_start|>assistant\n<think>\n\n</think>\n\n")
+def test_thinking_is_off_in_every_request():
+    assert request("m", [])["think"] is False
 
 
 def test_modelfile_is_greedy_without_repeat_penalty():
