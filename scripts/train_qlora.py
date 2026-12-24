@@ -3,6 +3,7 @@
     python train_qlora.py trial --out /kaggle/working/trial
     python train_qlora.py train --out /kaggle/working/run
     python train_qlora.py train --out /kaggle/working/run --previous /kaggle/input
+    python train_qlora.py train --out /kaggle/working/run --rank 8 --stop-after-epoch 2
     python train_qlora.py merge --checkpoint run/checkpoint-248 --out merged
 
 trial  longest documents (peak memory), time per step, and a stopped and resumed run compared with an
@@ -10,6 +11,9 @@ trial  longest documents (peak memory), time per step, and a stopped and resumed
 train  the full run. Continues from the newest complete checkpoint in --out or, with --previous, in the
        saved output of an earlier run.
 merge  puts an adapter into the float16 base model, ready for generate_hf.py.
+
+The experiments of docs/experiments.md use --rank, --train-share, --saves-per-epoch and
+--stop-after-epoch. Without them the run is the one of docs/training.md.
 
 This file imports nothing from the repository. It expects train.jsonl, val.jsonl and manifest.json next
 to it (or in --data-dir).
@@ -104,6 +108,37 @@ def encode_all(tokenizer, rows: list[dict], max_length: int) -> tuple[list[dict]
     encoded = [(r["pmid"], encode(tokenizer, r)) for r in rows]
     kept = [e for _, e in encoded if len(e["input_ids"]) <= max_length]
     return kept, [p for p, e in encoded if len(e["input_ids"]) > max_length]
+
+
+def recipe_with(args) -> dict:
+    """RECIPE with the options of an experiment. Without options it is RECIPE itself, so that the settings
+    of the phase 4 run stay the same. Alpha follows the rank, which keeps alpha / rank at 2."""
+    recipe = dict(RECIPE)
+    if args.rank is not None:
+        recipe |= {"rank": args.rank, "alpha": args.rank * RECIPE["alpha"] // RECIPE["rank"]}
+    if args.saves_per_epoch is not None:
+        recipe["saves_per_epoch"] = args.saves_per_epoch
+    if args.train_share != 1:
+        if not 0 < args.train_share < 1:
+            raise SystemExit("STOP: --train-share must be above 0 and at most 1")
+        recipe["train_share"] = args.train_share
+    if args.stop_after_epoch is not None:
+        if not 1 <= args.stop_after_epoch < RECIPE["epochs"]:
+            raise SystemExit(f"STOP: --stop-after-epoch must be from 1 to {RECIPE['epochs'] - 1}")
+        recipe["stop_after_epoch"] = args.stop_after_epoch
+    return recipe
+
+
+def take_share(rows: list[dict], share: float, seed: int) -> list[dict]:
+    """A fixed random part of the documents, in their old order. A smaller part lies inside a larger one."""
+    if share == 1:
+        return rows
+
+    def key(row: dict) -> str:
+        return hashlib.sha256(f"{seed}:{row['pmid']}".encode()).hexdigest()
+
+    chosen = {r["pmid"] for r in sorted(rows, key=key)[: round(share * len(rows))]}
+    return [r for r in rows if r["pmid"] in chosen]
 
 
 # ---- run folder: settings, complete checkpoints, continuing an earlier session -----------
@@ -249,6 +284,18 @@ def make_callbacks(settings: dict, mlflow_on: bool) -> list:
     return [Checks(), StepTimes()]
 
 
+def stop_after(step: int):
+    """Ends the run at `step`. The learning rate still follows the schedule of the whole run."""
+    from transformers import TrainerCallback
+
+    class StopAfter(TrainerCallback):
+        def on_step_end(self, args, state, control, **kwargs):
+            if state.global_step >= step:
+                control.should_training_stop = True
+
+    return StopAfter()
+
+
 def wait_for_gpu() -> None:
     import torch
 
@@ -363,6 +410,10 @@ def full_run(args, tokenizer, train, val, settings: dict, facts: dict) -> None:
     import torch
 
     length = run_length(len(train), settings)
+    epochs = settings.get("stop_after_epoch", settings["epochs"])
+    last = length["per_epoch"] * epochs
+    if last < length["total"]:
+        length["stop"] = last
     if args.previous:
         restore(args.previous, args.out, settings)
     check_settings(args.out, settings)
@@ -386,11 +437,14 @@ def full_run(args, tokenizer, train, val, settings: dict, facts: dict) -> None:
         eval_strategy="steps",
         eval_steps=length["save_every"],
     )
-    trainer.train(resume_from_checkpoint=str(done[-1]) if done else None)
+    if last < length["total"]:
+        trainer.add_callback(stop_after(last))
+    if not done or int(done[-1].name.split("-")[1]) < last:
+        trainer.train(resume_from_checkpoint=str(done[-1]) if done else None)
     if torch.cuda.is_available():
         mlflow.log_metric("peak_memory_gib", torch.cuda.max_memory_allocated() / 2**30)
     mlflow.end_run()
-    ends = [length["per_epoch"] * (i + 1) for i in range(settings["epochs"])]
+    ends = [length["per_epoch"] * (i + 1) for i in range(epochs)]
     print("finished; candidates:", ", ".join(f"checkpoint-{s}" for s in ends), flush=True)
 
 
@@ -552,9 +606,14 @@ def main() -> None:
     ap.add_argument("--revision", default=REVISION)
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--accum", type=int, default=2, help="batch size x accum stays 16")
+    ap.add_argument("--rank", type=int, help="LoRA rank; alpha becomes twice the rank")
+    ap.add_argument("--train-share", type=float, default=1, help="part of the training documents to use")
+    ap.add_argument("--saves-per-epoch", type=int)
+    ap.add_argument("--stop-after-epoch", type=int, help="end early, with the schedule of the whole run")
     ap.add_argument("--timing-steps", type=int, default=20)
     ap.add_argument("--no-4bit", action="store_true", help="only for tests on a CPU")
     args = ap.parse_args()
+    recipe = recipe_with(args)
 
     # Kaggle can show two GPUs, and one process may use only one. Must be set before torch starts.
     os.environ["CUDA_VISIBLE_DEVICES"] = "0"
@@ -571,14 +630,13 @@ def main() -> None:
 
     manifest = verified_manifest(args.data_dir)
     tokenizer = AutoTokenizer.from_pretrained(args.model, revision=args.revision)
-    data = {
-        name: encode_all(tokenizer, read_jsonl(args.data_dir / f"{name}.jsonl"), RECIPE["max_length"])
-        for name in ("train", "val")
-    }
+    rows = {name: read_jsonl(args.data_dir / f"{name}.jsonl") for name in ("train", "val")}
+    rows["train"] = take_share(rows["train"], args.train_share, recipe["seed"])
+    data = {name: encode_all(tokenizer, r, recipe["max_length"]) for name, r in rows.items()}
     for name, (kept, too_long) in data.items():
         print(f"{name}: {len(kept)} documents, left out as too long: {too_long or 'none'}", flush=True)
     train, val = data["train"][0], data["val"][0]
-    settings = RECIPE | {
+    settings = recipe | {
         "model": args.model,
         "revision": args.revision,
         "batch_size": args.batch_size,

@@ -23,7 +23,7 @@ uv run python scripts/build_dataset.py   # needs the EBM-NLP archive, see docs/d
 | 3. Baselines: prompts, scripts and rules | validation done, see [docs/baselines.md](docs/baselines.md) |
 | 4. QLoRA training | done, epoch 2 chosen on validation, see [docs/training.md](docs/training.md) |
 | Final test of phases 3 and 4, against expert labels | planned, not run, see [docs/final_test.md](docs/final_test.md) |
-| 5. Ablation | not started |
+| 5. Ablation: LoRA rank and training-set size | planned, not run, see [docs/experiments.md](docs/experiments.md) |
 | 6. Serving with Ollama | not started |
 | 7. Integration into medical-research-agent | not started |
 

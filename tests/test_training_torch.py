@@ -15,6 +15,8 @@ transformers = pytest.importorskip("transformers")
 pytest.importorskip("trl")
 pytest.importorskip("peft")
 
+from safetensors.torch import load_file  # noqa: E402
+
 from pico_extract.data.splits import load_split  # noqa: E402
 from pico_extract.training.examples import training_row  # noqa: E402
 
@@ -222,3 +224,25 @@ def test_resumed_run_equals_the_uninterrupted_one(tokenizer, small_run, tmp_path
     start = tq.adapter_state(fresh())
     assert any(not torch.equal(a[n], start[n]) for n in a)  # the run did change the weights
     assert all(torch.equal(a[n], b[n]) for n in a)  # on a CPU the two runs are identical
+
+
+def test_run_stopped_early_equals_the_whole_run_up_to_that_step(tokenizer, small_run, tmp_path):
+    """The schedule must be the one of the whole run, so the weights at the stop must be the same."""
+    settings, rows = small_run
+    steps = {"max_steps": 6, "save_strategy": "steps", "save_steps": 2, "eval_strategy": "no"}
+    states = {}
+    for name, stop in (("whole", None), ("early", 4)):
+        transformers.set_seed(0)
+        model = tq.add_adapter(tiny_model(), settings)
+        trainer = tq.make_trainer(model, tokenizer, rows, rows[:4], tmp_path / name, settings, **steps)
+        if stop:
+            trainer.add_callback(tq.stop_after(stop))
+        trainer.train()
+        states[name] = trainer.state.global_step
+    assert states == {"whole": 6, "early": 4}
+    a, b = (
+        load_file(tmp_path / name / "checkpoint-4" / "adapter_model.safetensors")
+        for name in ("whole", "early")
+    )
+    assert a.keys() == b.keys() and all(torch.equal(a[n], b[n]) for n in a)
+    assert (tmp_path / "early" / "checkpoint-4" / tq.DONE).exists()

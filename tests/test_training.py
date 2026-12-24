@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -21,9 +22,11 @@ from train_qlora import (  # noqa: E402
     complete_checkpoints,
     encode,
     encode_all,
+    recipe_with,
     restore,
     run_length,
     sample_size_chars,
+    take_share,
     verified_manifest,
 )
 
@@ -212,6 +215,42 @@ def test_length_of_the_full_run():
         assert run_length(3966, settings) == {"per_epoch": 248, "total": 744, "save_every": 62}
     with pytest.raises(SystemExit):
         run_length(100, RECIPE | {"batch_size": 8, "accumulation": 2})  # 7 steps, not a multiple of 4
+
+
+def options(**given):
+    none = {"rank": None, "saves_per_epoch": None, "stop_after_epoch": None, "train_share": 1}
+    return SimpleNamespace(**none | given)
+
+
+def test_without_options_the_recipe_is_the_one_of_phase_4():
+    assert recipe_with(options()) == RECIPE
+    assert "train_share" not in RECIPE and "stop_after_epoch" not in RECIPE
+
+
+def test_options_change_only_what_they_name():
+    for rank, alpha in ((8, 16), (32, 64)):  # alpha / rank stays 2
+        assert recipe_with(options(rank=rank)) == RECIPE | {"rank": rank, "alpha": alpha}
+    assert recipe_with(options(train_share=0.5)) == RECIPE | {"train_share": 0.5}
+    assert recipe_with(options(stop_after_epoch=2)) == RECIPE | {"stop_after_epoch": 2}
+    for wrong in ({"train_share": 0}, {"train_share": 1.5}, {"stop_after_epoch": 3}, {"stop_after_epoch": 0}):
+        with pytest.raises(SystemExit):
+            recipe_with(options(**wrong))
+
+
+def test_smaller_training_sets_are_fixed_and_nested():
+    rows = [{"pmid": str(i)} for i in range(3966)]
+    quarter, half = take_share(rows, 0.25, 0), take_share(rows, 0.5, 0)
+    assert (len(quarter), len(half), len(take_share(rows, 1, 0))) == (992, 1983, 3966)
+    assert {r["pmid"] for r in quarter} < {r["pmid"] for r in half}
+    assert half == [r for r in rows if r in half]  # old order
+    shuffled = take_share(rows[::-1], 0.25, 0)
+    assert {r["pmid"] for r in shuffled} == {r["pmid"] for r in quarter}
+    assert take_share(rows, 0.25, 1) != quarter
+    # whole steps between saves, with the options of docs/experiments.md
+    sizes = {"batch_size": 8, "accumulation": 2}
+    assert run_length(1983, RECIPE | sizes) == {"per_epoch": 124, "total": 372, "save_every": 31}
+    two = run_length(992, RECIPE | sizes | {"saves_per_epoch": 2})
+    assert two == {"per_epoch": 62, "total": 186, "save_every": 31}
 
 
 def test_changed_data_is_refused(tmp_path):
