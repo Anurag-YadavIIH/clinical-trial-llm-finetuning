@@ -3,6 +3,7 @@ name = "pico-extract"
 version = "0.1.0"
 description = "Fine-tune a small instruct model with QLoRA to extract PICO study data from PubMed abstracts, and measure whether it helps."
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
 # The data code needs only the standard library. Each later phase adds its own group, so a
 # training notebook never installs evaluation or serving packages, and the other way round.

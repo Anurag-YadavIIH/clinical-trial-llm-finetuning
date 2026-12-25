@@ -10,11 +10,30 @@ In technical terms: fine-tune an open instruct model (1.5B to 3B parameters) wit
 
 The model extracts four lists of phrases copied from the abstract (population, intervention, control, outcomes) and the sample size as a number. The fields come from the `ExtractedStudy` schema of a separate project, medical-research-agent, after checking which ones the labels in the EBM-NLP 2.0 dataset support. Comparison is narrowed to placebo-type controls, and study design is dropped because 99.6% of the abstracts are randomised trials. The reasons are in [docs/data.md](docs/data.md).
 
+## Setup
+
+You need Git, [uv](https://docs.astral.sh/uv/) and Python 3.10 or newer (uv can install Python for you).
+
 ```bash
+git clone https://github.com/Anurag-YadavIIH/clinical-trial-llm-finetuning.git
+cd clinical-trial-llm-finetuning
 uv sync
 uv run pytest -q
-uv run python scripts/build_dataset.py   # needs the EBM-NLP archive, see docs/data.md
 ```
+
+This installs the project and runs its tests. Tests that need the dataset or the training packages are skipped.
+
+**The trained model is not published**, because it was trained on data without a stated licence. To use it, you have to train it yourself with the steps below.
+
+## How to reproduce
+
+1. **Get the data.** Download EBM-NLP 2.0 and build the splits with `uv run python scripts/build_dataset.py`. The steps are in [docs/data.md](docs/data.md#rebuild).
+2. **Run the baselines.** Build the prompts, run Qwen3-1.7B on a GPU ([notebook](notebooks/phase3_baselines.ipynb)) and the hosted model with your own Groq key, see [docs/baselines.md](docs/baselines.md).
+3. **Train.** One run took 4 h 47 min on a free Kaggle T4, see [docs/training.md](docs/training.md) and the [notebook](notebooks/phase4_training.ipynb).
+4. **Run the final test.** The plan, commands and results are in [docs/final_test.md](docs/final_test.md).
+5. **Optional: run the model on a laptop** with Ollama, see [docs/local.md](docs/local.md).
+
+The notebooks read their files from private Kaggle datasets, so you need to upload your own copies and attach them to the notebook. Another training run will not give exactly the same numbers.
 
 ## Status
 
@@ -86,3 +105,9 @@ Built by Anurag Yadav, with help from Claude Code, an AI coding assistant.
 ## Data
 
 The abstracts and labels are not in this repository. EBM-NLP has no stated licence and PubMed abstracts are copyrighted, so the repository holds only code, PMID lists and hashes. See [docs/data.md](docs/data.md) for how to download and rebuild the data.
+
+## Credits and licence
+
+- **Dataset:** EBM-NLP 2.0, from Benjamin Nye, Junyi Jessy Li, Roma Patel, Yinfei Yang, Iain Marshall, Ani Nenkova and Byron Wallace, [A Corpus with Multi-Level Annotations of Patients, Interventions and Outcomes to Support Language Processing for Medical Literature](https://aclanthology.org/P18-1019/), ACL 2018. Its [repository](https://github.com/bepnye/EBM-NLP) states no licence.
+- **Base model:** [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) by the Qwen team, under the Apache 2.0 licence.
+- **This repository:** the code is under the [MIT licence](LICENSE). The licence does not cover the EBM-NLP dataset, the PubMed abstracts or the Qwen model.

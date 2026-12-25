@@ -77,6 +77,12 @@ def main() -> None:
     ap.add_argument("--splits", type=Path, default=Path("splits"))
     ap.add_argument("--stats", type=Path, default=Path("docs/dataset_stats.json"))
     args = ap.parse_args()
+    if not args.archive.is_file() or not args.root.is_dir():
+        missing = args.root if args.archive.is_file() else args.archive
+        sys.exit(
+            f"STOP: {missing} not found. The dataset is not part of this repository. "
+            'Download and unpack it first, see "Rebuild" in docs/data.md.'
+        )
 
     pool = available_pmids(args.root, "train")
     test = available_pmids(args.root, "gold")
