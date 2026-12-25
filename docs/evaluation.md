@@ -190,7 +190,10 @@ is 0.968. "Longest" is measured in tokens, after repeated values are dropped.
   number here is safe to read alone.
 - The 0.058 of shuffled targets (0.065 on unique tokens) is what common words earn by chance. A score near it means no skill.
 
-## Plan: crowd-versus-expert reference (not run)
+## Plan: crowd-versus-expert reference
+
+Run on 25 December 2026 with the final test. The crowd labels score a mean field F1 of 0.707, see
+[final_test.md](final_test.md#results). The plan below is unchanged.
 
 **Question.** How well do human crowd labels score on this metric? The model learns from crowd labels and is
 tested against expert labels, so its score needs a human number next to it.

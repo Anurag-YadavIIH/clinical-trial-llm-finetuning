@@ -6,6 +6,8 @@ These facts follow PICO, the standard way to describe a clinical study: **P**opu
 
 In technical terms: fine-tune an open instruct model (1.5B to 3B parameters) with QLoRA on PubMed abstracts, and measure whether it beats prompting the same model and a larger hosted model. The test set is labelled by medical experts.
 
+**Result:** on 183 expert-labelled abstracts, the fine-tuned Qwen3-1.7B reaches a mean field F1 of 0.602, against 0.478 for the same model with a few-shot prompt and 0.471 with a zero-shot prompt. Both gains are clear by the rule fixed before the test. For control groups, no gain is shown.
+
 The model extracts four lists of phrases copied from the abstract (population, intervention, control, outcomes) and the sample size as a number. The fields come from the `ExtractedStudy` schema of a separate project, medical-research-agent, after checking which ones the labels in the EBM-NLP 2.0 dataset support. Comparison is narrowed to placebo-type controls, and study design is dropped because 99.6% of the abstracts are randomised trials. The reasons are in [docs/data.md](docs/data.md).
 
 ```bash
@@ -20,16 +22,42 @@ uv run python scripts/build_dataset.py   # needs the EBM-NLP archive, see docs/d
 | --- | --- |
 | 1. Data: dataset choice, field check, PMID splits, locked test set | done, see [docs/data.md](docs/data.md) |
 | 2. Evaluation: scorer, metric definitions, checks on validation | done, see [docs/evaluation.md](docs/evaluation.md) |
-| 3. Baselines: prompts, scripts and rules | validation done, see [docs/baselines.md](docs/baselines.md) |
+| 3. Baselines: prompts, scripts and rules | done, see [docs/baselines.md](docs/baselines.md) |
 | 4. QLoRA training | done, epoch 2 chosen on validation, see [docs/training.md](docs/training.md) |
-| Final test of phases 3 and 4, against expert labels | planned, not run, see [docs/final_test.md](docs/final_test.md) |
+| Final test of phases 3 and 4, against expert labels | done, fine-tuning helps, see [docs/final_test.md](docs/final_test.md#results) |
 | 5. Ablation: LoRA rank and training-set size | planned, not run, see [docs/experiments.md](docs/experiments.md) |
 | 6. Serving with Ollama | done, 4-bit version runs on a GTX 1050, see [docs/local.md](docs/local.md) |
-| 7. Integration into medical-research-agent | not started |
+| 7. Integration into medical-research-agent | built and tested on a local branch of that project, not merged |
 
 ## Results
 
-**These are validation scores, not the final result.** They come from 464 abstracts with crowd labels. The final result will come from 183 abstracts labelled by experts. No model has been run on them yet. How it will be judged is written down in advance in [docs/final_test.md](docs/final_test.md).
+Mean field F1 measures how well the extracted words match the labelled words, averaged over the four text fields: 1 is perfect, 0 is no match.
+
+### Final test: 183 abstracts labelled by medical experts
+
+The systems, settings and success rule were written down before the test ([docs/final_test.md](docs/final_test.md)), and the test set was scored once.
+
+| System | Mean field F1 (95% interval) | JSON valid | Hallucinated values |
+| --- | --- | --- | --- |
+| **Qwen3-1.7B, fine-tuned** | **0.602** (0.572 to 0.633) | 0.989 | 0.005 |
+| Qwen3-1.7B, few-shot | 0.478 (0.443 to 0.515) | 0.995 | 0.164 |
+| Qwen3-1.7B, zero-shot | 0.471 (0.436 to 0.502) | 0.995 | 0.116 |
+| gpt-oss-120b on Groq, few-shot | 0.505 (0.476 to 0.534) | 1.000 | 0.038 |
+| Crowd labels, human reference | 0.707 (0.675 to 0.734) | 1.000 | 0.000 |
+
+**Fine-tuning helps.** The fine-tuned model is ahead of few-shot by 0.124 (95% interval 0.083 to 0.162) and of zero-shot by 0.131 (0.087 to 0.181). The rule asked for both intervals to lie above 0. It is also ahead of the much larger hosted model by 0.097 (0.056 to 0.139), but that comparison is only for scale: the hosted model used the same prompt as the small one, and nothing was adjusted for it.
+
+What the test also shows:
+
+- **Control is still weak.** Its F1 is 0.398, no gain over prompting is shown, and the model misses 20 of the 53 labelled controls.
+- **It often gives a sample size when there may be none.** It is right in 143 of the 146 documents with a labelled number. Where the experts gave no clear total, it left the field empty in only 15 of 37.
+- **It stays below the crowd labels**, by 0.105.
+- **It is one training run with one seed**, and the public abstracts may have been seen by any of the models before.
+- **The 4-bit laptop version was not run on the test set.** These scores are for the full float16 model.
+
+### Validation: 464 abstracts with crowd labels
+
+These scores were used to choose the epoch. They cannot be compared directly with the test scores, because the labels come from different people.
 
 | Model | JSON valid | Mean field F1 | Hallucinated values |
 | --- | --- | --- | --- |
@@ -37,16 +65,16 @@ uv run python scripts/build_dataset.py   # needs the EBM-NLP archive, see docs/d
 | Qwen3-1.7B, few-shot | 0.989 | 0.475 | 0.157 |
 | Qwen3-1.7B, fine-tuned (epoch 2) | 1.000 | 0.619 | 0.004 |
 
-Mean field F1 measures how well the extracted words match the labelled words, averaged over the four text fields: 1 is perfect, 0 is no match. On validation, the fine-tuned model is ahead of few-shot prompting by 0.144 (95% interval 0.110 to 0.178) and of zero-shot by 0.156 (0.128 to 0.186). Training took 4 h 47 min on one free Kaggle T4 GPU. Validation loss after each of the three epochs was 0.248, 0.233 and 0.236.
+On validation, the fine-tuned model is ahead of few-shot prompting by 0.144 (95% interval 0.110 to 0.178) and of zero-shot by 0.156 (0.128 to 0.186). Training took 4 h 47 min on one free Kaggle T4 GPU. Validation loss after each of the three epochs was 0.248, 0.233 and 0.236.
 
 Epoch 2 was chosen by a rule fixed before training: epoch 3 scored 0.622, and when two epochs agree to within 0.005 the earlier one is taken.
 
-What these scores do not show:
+What the validation scores do not show:
 
-- **The final gain may be smaller.** The model learned from crowd labels and will be tested against expert labels. Epoch 2 was also picked on these same documents, so its score is slightly too good.
-- **Control is still weak.** The model misses 42% of the labelled controls, and its gain on this field over few-shot is not shown (+0.074, interval -0.054 to +0.199).
+- **Epoch 2 was picked on these same documents**, so its score is slightly too good.
+- **Control is weak here too.** The model misses 42% of the labelled controls, and its gain on this field over few-shot is not shown (+0.074, interval -0.054 to +0.199).
 - **Few hallucinated values means faithful copying, not correct answers.** A real phrase in the wrong field does not count.
-- **Sample size is only half checked.** The model is right in 97% of the documents with a labelled number. It also gives a number in 154 of the 202 documents without one, and only the expert labels can show whether that is a mistake.
+- **Sample size is only half checked.** The model is right in 97% of the documents with a labelled number. It also gives a number in 154 of the 202 documents without one. The crowd labels cannot show whether that is a mistake, which is why the final test checks it against the experts.
 - **Part of the gain can be annotation style**, and this is one training run with one seed.
 
 The output files do not record which checkpoint made them, so the epoch numbers rest on the file names and the order in the Kaggle log. All numbers, intervals and limits: [docs/baselines.md](docs/baselines.md) and [docs/training.md](docs/training.md).

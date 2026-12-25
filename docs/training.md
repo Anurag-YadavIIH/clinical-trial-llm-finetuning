@@ -1,8 +1,8 @@
 # Training: QLoRA on Qwen3-1.7B
 
 Phase 4 of the project. Training is finished, and epoch 2 was chosen on validation. The plan below was written before the run and
-is unchanged; the [validation results](#results-on-validation) come after it. No system has been run on the test
-set yet: see [final_test.md](final_test.md).
+is unchanged; the [validation results](#results-on-validation) come after it. The test set was scored later, once: see
+[final_test.md](final_test.md#results).
 
 **Goal.** Fine-tune the baseline model on the 3,966 crowd-labelled training documents and find out whether it
 beats prompting the same model.
