@@ -47,6 +47,18 @@ def row_cost(row: dict, prices: tuple[float, float]) -> float:
     return cost(row["prompt_tokens"], row["output_tokens"], prices)
 
 
+def usage_details(res: dict) -> dict:
+    """Cached tokens are cheaper and hidden reasoning is part of the output, so both are kept."""
+    usage = res.get("usage") or {}
+    prompt = usage.get("prompt_tokens_details") or {}
+    output = usage.get("completion_tokens_details") or {}
+    return {
+        "cached_tokens": prompt.get("cached_tokens"),
+        "cache_write_tokens": prompt.get("cache_write_tokens"),
+        "reasoning_tokens": output.get("reasoning_tokens"),
+    }
+
+
 class Budget:
     """Checks every single request, retries included, before it is sent."""
 
@@ -138,7 +150,7 @@ def main() -> None:
                 res = ask(options | {"messages": r["messages"]}, key, budget)
             except (DailyLimit, SpendingLimit) as e:
                 raise SystemExit(f"STOP: {e}. {n - 1} new answers saved.") from e
-            row = output_row(r["pmid"], res)
+            row = output_row(r["pmid"], res) | usage_details(res)
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             f.flush()
             budget.spent += row_cost(row, prices)

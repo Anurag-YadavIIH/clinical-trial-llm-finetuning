@@ -29,7 +29,11 @@ def reply(tokens_in=100, tokens_out=20):
         "model": "m-2026",
         "created": 1_800_000_000,
         "choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}],
-        "usage": {"prompt_tokens": tokens_in, "completion_tokens": tokens_out},
+        "usage": {
+            "prompt_tokens": tokens_in,
+            "completion_tokens": tokens_out,
+            "completion_tokens_details": {"reasoning_tokens": 7},
+        },
     }
 
 
@@ -112,6 +116,12 @@ def test_limit_then_resume_asks_every_document_once(run):
         20,
         "m-2026",
     )
+
+
+def test_reasoning_tokens_are_saved(run):
+    run("--limit", "1")
+    row = saved(run.out)[0]
+    assert (row["reasoning_tokens"], row["cached_tokens"]) == (7, None)
 
 
 def test_money_already_spent_counts_after_a_restart(run):

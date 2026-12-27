@@ -17,10 +17,11 @@ This is an extra, for scale. **It decides nothing about the final test**: that r
 | Documents | the 464 validation documents, with crowd labels. The test set is not used, and the script refuses it |
 | Prompt | few-shot, hash `956a364343068875`, the same as for Qwen3 and gpt-oss-120b |
 | Schema and scorer | unchanged, no repair of invalid answers, no JSON mode |
-| Decoding | temperature 0 if the model allows it, at most 3,000 tokens including hidden reasoning |
-| Model | one model, named here together with its price before the run |
+| Decoding | low reasoning effort, as for gpt-oss-120b; no temperature setting; at most 3,000 tokens including hidden reasoning |
+| Model | `gpt-6-luna`, the cheapest current OpenAI text model: $0.10 per million input tokens, $0.50 output (27 December 2026) |
 
-The script is first tried on 5 documents, only to find technical faults. The prompt is not tuned for the OpenAI model.
+The script is first tried on 5 documents, only to find technical faults and to project the cost. The other documents follow only
+if the projection is under the limit. The prompt is not tuned for the OpenAI model.
 
 ## What is reported
 
@@ -48,14 +49,16 @@ other documents of the project (255 tokens, low reasoning effort). A model that 
 
 `--max-usd` is required. Before every request the script adds the highest price that request could have to what was already
 spent, and stops if the sum is over the limit. Requests that broke off without an answer are counted at their highest price,
-because they may have been charged. The amounts are computed from the prices given on the command line, so those
+because they may have been charged. The limit for this comparison is **$1.00**, all runs together. The input price is given as
+$0.125, the rate for writing to the cache, so that the count can only be too high. Expected cost: about $0.15 to $0.20. The amounts are computed from the prices given on the command line, so those
 must be right; the OpenAI dashboard is the reference.
 
 ## Commands
 
 ```bash
 # needs OPENAI_API_KEY in .env; prices in US dollars per million tokens
-uv run python scripts/run_openai.py --model MODEL --input-price X --output-price Y --max-usd Z \
+uv run python scripts/run_openai.py --model gpt-6-luna --reasoning-effort low --no-temperature \
+    --input-price 0.125 --output-price 0.50 --max-usd 1.00 \
     --prompts outputs/phase3/prompts/val_few_shot.jsonl --out outputs/openai/val_few_shot.jsonl --limit 5
 # the same command without --limit continues with the rest
 ```
