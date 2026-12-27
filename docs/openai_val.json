@@ -1,0 +1,1521 @@
+{
+  "split": "val",
+  "n_docs": 464,
+  "n_boot": 2000,
+  "seed": 0,
+  "systems": {
+    "fine_tuned": {
+      "metrics": {
+        "json_valid": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "population.precision": {
+          "value": 0.7744668832085864,
+          "ci": [
+            0.747395651261973,
+            0.8023952095808383
+          ]
+        },
+        "population.recall": {
+          "value": 0.7446534048475796,
+          "ci": [
+            0.7196182991860791,
+            0.7700350653490596
+          ]
+        },
+        "population.f1": {
+          "value": 0.7592675919836628,
+          "ci": [
+            0.7407517899761337,
+            0.7767123287671233
+          ]
+        },
+        "intervention.precision": {
+          "value": 0.6334728033472803,
+          "ci": [
+            0.6020847950285657,
+            0.6632220167518764
+          ]
+        },
+        "intervention.recall": {
+          "value": 0.6214468958440226,
+          "ci": [
+            0.5859975718332658,
+            0.6587672799085335
+          ]
+        },
+        "intervention.f1": {
+          "value": 0.6274022274022274,
+          "ci": [
+            0.6019397334163166,
+            0.6520836498050534
+          ]
+        },
+        "control.precision": {
+          "value": 0.5234042553191489,
+          "ci": [
+            0.42358078602620086,
+            0.6376146788990825
+          ]
+        },
+        "control.recall": {
+          "value": 0.28805620608899296,
+          "ci": [
+            0.21367521367521367,
+            0.37567567567567567
+          ]
+        },
+        "control.f1": {
+          "value": 0.3716012084592145,
+          "ci": [
+            0.294478527607362,
+            0.45614035087719296
+          ]
+        },
+        "outcomes.precision": {
+          "value": 0.7315979116111478,
+          "ci": [
+            0.7059351844921787,
+            0.756049754994346
+          ]
+        },
+        "outcomes.recall": {
+          "value": 0.7041047416843595,
+          "ci": [
+            0.6799576570218772,
+            0.7260818369149249
+          ]
+        },
+        "outcomes.f1": {
+          "value": 0.7175880846766922,
+          "ci": [
+            0.6984972980975646,
+            0.7355812856157671
+          ]
+        },
+        "mean_field_f1": {
+          "value": 0.6189647781304493,
+          "ci": [
+            0.5968574135130598,
+            0.6416090818198834
+          ]
+        },
+        "population.unique_f1": {
+          "value": 0.7789735495288659,
+          "ci": [
+            0.7612660204878497,
+            0.7963136365876496
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 0.6303079416531605,
+          "ci": [
+            0.6033903726211418,
+            0.656759757451533
+          ]
+        },
+        "control.unique_f1": {
+          "value": 0.39603960396039606,
+          "ci": [
+            0.3153153153153153,
+            0.4865831842576029
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 0.7424913310216058,
+          "ci": [
+            0.7251315720910844,
+            0.7595473102165263
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 0.636953106541007,
+          "ci": [
+            0.6139561769411642,
+            0.6611397929111326
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "control.left_empty": {
+          "value": 0.8802395209580839,
+          "ci": [
+            0.8459119496855346,
+            0.9141104294478528
+          ]
+        },
+        "control.invented": {
+          "value": 0.11976047904191617,
+          "ci": [
+            0.08595988538681948,
+            0.15451895043731778
+          ]
+        },
+        "control.missed": {
+          "value": 0.4230769230769231,
+          "ci": [
+            0.3384615384615385,
+            0.5074626865671642
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 0.9732824427480916,
+          "ci": [
+            0.951310861423221,
+            0.9920634920634921
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": 0.014423076923076924,
+          "ci": [
+            0.004739336492890996,
+            0.02689486552567237
+          ]
+        },
+        "population.hallucinated": {
+          "value": 0.0020604395604395605,
+          "ci": [
+            0.0,
+            0.004635761589403974
+          ]
+        },
+        "intervention.hallucinated": {
+          "value": 0.006872852233676976,
+          "ci": [
+            0.0029411764705882353,
+            0.011644832605531296
+          ]
+        },
+        "control.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.hallucinated": {
+          "value": 0.003395585738539898,
+          "ci": [
+            0.0010413051023950017,
+            0.006206896551724138
+          ]
+        },
+        "hallucinated": {
+          "value": 0.004114599207558671,
+          "ci": [
+            0.002165841584158416,
+            0.006489586477512828
+          ]
+        }
+      },
+      "invalid_reasons": {},
+      "counts": {
+        "docs": 464,
+        "valid": 464,
+        "population.ref": 14729,
+        "population.unique_ref": 10715,
+        "population.ref_filled": 464,
+        "population.pred": 14162,
+        "population.tp": 10968,
+        "population.unique_pred": 10192,
+        "population.unique_tp": 8143,
+        "population.missed": 0,
+        "population.values": 1456,
+        "population.not_found": 3,
+        "population.repeats": 63,
+        "intervention.ref": 9745,
+        "intervention.unique_ref": 6375,
+        "intervention.ref_filled": 463,
+        "intervention.pred": 9560,
+        "intervention.tp": 6056,
+        "intervention.unique_pred": 5965,
+        "intervention.unique_tp": 3889,
+        "intervention.missed": 0,
+        "intervention.values": 2037,
+        "intervention.not_found": 14,
+        "intervention.repeats": 97,
+        "control.ref": 427,
+        "control.unique_ref": 379,
+        "control.ref_empty": 334,
+        "control.pred": 235,
+        "control.tp": 123,
+        "control.unique_pred": 227,
+        "control.unique_tp": 120,
+        "control.left_empty": 294,
+        "control.invented": 40,
+        "control.values": 124,
+        "control.not_found": 0,
+        "control.repeats": 0,
+        "outcomes.ref": 14130,
+        "outcomes.unique_ref": 9632,
+        "outcomes.ref_filled": 464,
+        "outcomes.pred": 13599,
+        "outcomes.tp": 9949,
+        "outcomes.unique_pred": 9113,
+        "outcomes.unique_tp": 6959,
+        "outcomes.missed": 0,
+        "outcomes.values": 2945,
+        "outcomes.not_found": 10,
+        "outcomes.repeats": 90,
+        "size.crowd_null": 202,
+        "size.crowd_null_number": 154,
+        "size.numbers": 416,
+        "size.not_found": 6,
+        "size.labelled": 262,
+        "size.correct": 255,
+        "control.ref_filled": 130,
+        "control.missed": 55,
+        "intervention.ref_empty": 1,
+        "intervention.left_empty": 0,
+        "intervention.invented": 1
+      }
+    },
+    "gpt-6-luna_few_shot": {
+      "metrics": {
+        "json_valid": {
+          "value": 0.9956896551724138,
+          "ci": [
+            0.9892241379310345,
+            1.0
+          ]
+        },
+        "population.precision": {
+          "value": 0.7969644642370263,
+          "ci": [
+            0.7724853405502932,
+            0.8188509702705287
+          ]
+        },
+        "population.recall": {
+          "value": 0.5953561002104691,
+          "ci": [
+            0.5701541990569644,
+            0.6213791686639731
+          ]
+        },
+        "population.f1": {
+          "value": 0.6815638115964557,
+          "ci": [
+            0.662857609272334,
+            0.6999429332318813
+          ]
+        },
+        "intervention.precision": {
+          "value": 0.5158951965065502,
+          "ci": [
+            0.4853607528755664,
+            0.5474300831443688
+          ]
+        },
+        "intervention.recall": {
+          "value": 0.6061570035915854,
+          "ci": [
+            0.5770171149144254,
+            0.6342621912602914
+          ]
+        },
+        "intervention.f1": {
+          "value": 0.5573956121726822,
+          "ci": [
+            0.5344843942699934,
+            0.5785904133443314
+          ]
+        },
+        "control.precision": {
+          "value": 0.23108218063466232,
+          "ci": [
+            0.18453292496171517,
+            0.2847432024169184
+          ]
+        },
+        "control.recall": {
+          "value": 0.6651053864168618,
+          "ci": [
+            0.5621890547263682,
+            0.7669172932330827
+          ]
+        },
+        "control.f1": {
+          "value": 0.34299516908212563,
+          "ci": [
+            0.28535353535353536,
+            0.4036697247706422
+          ]
+        },
+        "outcomes.precision": {
+          "value": 0.6050676648430752,
+          "ci": [
+            0.581160006939224,
+            0.631185980501049
+          ]
+        },
+        "outcomes.recall": {
+          "value": 0.7435951875442322,
+          "ci": [
+            0.7230737076773025,
+            0.7644703806744928
+          ]
+        },
+        "outcomes.f1": {
+          "value": 0.6672170185743769,
+          "ci": [
+            0.6501919540600704,
+            0.6860032262067254
+          ]
+        },
+        "mean_field_f1": {
+          "value": 0.5622929028564101,
+          "ci": [
+            0.5445149686299569,
+            0.5806881056075929
+          ]
+        },
+        "population.unique_f1": {
+          "value": 0.7184496947172817,
+          "ci": [
+            0.699282017031224,
+            0.7368033261407294
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 0.5845272206303725,
+          "ci": [
+            0.5597729691379922,
+            0.607312476441764
+          ]
+        },
+        "control.unique_f1": {
+          "value": 0.36905606813342795,
+          "ci": [
+            0.3072100313479624,
+            0.4317718940936864
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 0.7004556343651651,
+          "ci": [
+            0.6835976895571652,
+            0.7179510467281232
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 0.5931221544615618,
+          "ci": [
+            0.5745827101180931,
+            0.6118223191659924
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 0.03017241379310345,
+          "ci": [
+            0.015086206896551725,
+            0.04525862068965517
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 0.032397408207343416,
+          "ci": [
+            0.017316017316017316,
+            0.04967602591792657
+          ]
+        },
+        "control.left_empty": {
+          "value": 0.6407185628742516,
+          "ci": [
+            0.5892351274787535,
+            0.691131498470948
+          ]
+        },
+        "control.invented": {
+          "value": 0.3532934131736527,
+          "ci": [
+            0.30177514792899407,
+            0.4036144578313253
+          ]
+        },
+        "control.missed": {
+          "value": 0.09230769230769231,
+          "ci": [
+            0.043859649122807015,
+            0.144
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 0.015086206896551725,
+          "ci": [
+            0.004310344827586207,
+            0.02586206896551724
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 0.8396946564885496,
+          "ci": [
+            0.7946768060836502,
+            0.8821292775665399
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": 0.14066496163682865,
+          "ci": [
+            0.10687022900763359,
+            0.17662337662337663
+          ]
+        },
+        "population.hallucinated": {
+          "value": 0.010484927916120577,
+          "ci": [
+            0.005992010652463382,
+            0.015717092337917484
+          ]
+        },
+        "intervention.hallucinated": {
+          "value": 0.005017561465127948,
+          "ci": [
+            0.001971414489896501,
+            0.00860832137733142
+          ]
+        },
+        "control.hallucinated": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "outcomes.hallucinated": {
+          "value": 0.002285341168788769,
+          "ci": [
+            0.0006743088334457181,
+            0.004045853000674309
+          ]
+        },
+        "hallucinated": {
+          "value": 0.004729148753224419,
+          "ci": [
+            0.003114382785956965,
+            0.00641573994867408
+          ]
+        }
+      },
+      "invalid_reasons": {
+        "schema": 1,
+        "not_json": 1
+      },
+      "counts": {
+        "docs": 464,
+        "valid": 462,
+        "population.ref": 14729,
+        "population.unique_ref": 10715,
+        "population.ref_filled": 464,
+        "population.pred": 11003,
+        "population.tp": 8769,
+        "population.unique_pred": 8120,
+        "population.unique_tp": 6766,
+        "population.missed": 14,
+        "population.values": 1526,
+        "population.not_found": 16,
+        "population.repeats": 13,
+        "intervention.ref": 9745,
+        "intervention.unique_ref": 6375,
+        "intervention.ref_filled": 463,
+        "intervention.pred": 11450,
+        "intervention.tp": 5907,
+        "intervention.unique_pred": 7236,
+        "intervention.unique_tp": 3978,
+        "intervention.missed": 15,
+        "intervention.values": 1993,
+        "intervention.not_found": 10,
+        "intervention.repeats": 13,
+        "control.ref": 427,
+        "control.unique_ref": 379,
+        "control.ref_empty": 334,
+        "control.pred": 1229,
+        "control.tp": 284,
+        "control.unique_pred": 1030,
+        "control.unique_tp": 260,
+        "control.left_empty": 214,
+        "control.invented": 118,
+        "control.values": 396,
+        "control.not_found": 0,
+        "control.repeats": 1,
+        "outcomes.ref": 14130,
+        "outcomes.unique_ref": 9632,
+        "outcomes.ref_filled": 464,
+        "outcomes.pred": 17365,
+        "outcomes.tp": 10507,
+        "outcomes.unique_pred": 11657,
+        "outcomes.unique_tp": 7456,
+        "outcomes.missed": 7,
+        "outcomes.values": 3063,
+        "outcomes.not_found": 7,
+        "outcomes.repeats": 18,
+        "size.crowd_null": 202,
+        "size.crowd_null_number": 138,
+        "size.numbers": 391,
+        "size.not_found": 55,
+        "size.labelled": 262,
+        "size.correct": 220,
+        "control.ref_filled": 130,
+        "control.missed": 12,
+        "intervention.ref_empty": 1,
+        "intervention.left_empty": 0,
+        "intervention.invented": 1
+      }
+    },
+    "qwen_few_shot": {
+      "metrics": {
+        "json_valid": {
+          "value": 0.9892241379310345,
+          "ci": [
+            0.978448275862069,
+            0.9978448275862069
+          ]
+        },
+        "population.precision": {
+          "value": 0.6477120908483633,
+          "ci": [
+            0.618162287225252,
+            0.6764656756305328
+          ]
+        },
+        "population.recall": {
+          "value": 0.526648109172381,
+          "ci": [
+            0.5012285012285013,
+            0.550561797752809
+          ]
+        },
+        "population.f1": {
+          "value": 0.5809398988953379,
+          "ci": [
+            0.5602350636630754,
+            0.6003787175583857
+          ]
+        },
+        "intervention.precision": {
+          "value": 0.6222805122666255,
+          "ci": [
+            0.5870838471023427,
+            0.657466732380483
+          ]
+        },
+        "intervention.recall": {
+          "value": 0.4138532580810672,
+          "ci": [
+            0.387527615987146,
+            0.44009806011511404
+          ]
+        },
+        "intervention.f1": {
+          "value": 0.4971034142733884,
+          "ci": [
+            0.47218404541380343,
+            0.5195187507999488
+          ]
+        },
+        "control.precision": {
+          "value": 0.46078431372549017,
+          "ci": [
+            0.32222222222222224,
+            0.6185567010309279
+          ]
+        },
+        "control.recall": {
+          "value": 0.22014051522248243,
+          "ci": [
+            0.14412416851441243,
+            0.30687830687830686
+          ]
+        },
+        "control.f1": {
+          "value": 0.2979397781299525,
+          "ci": [
+            0.20314735336194564,
+            0.39590443686006827
+          ]
+        },
+        "outcomes.precision": {
+          "value": 0.7327422419252692,
+          "ci": [
+            0.7053182214472538,
+            0.7618989504515499
+          ]
+        },
+        "outcomes.recall": {
+          "value": 0.40941259731068647,
+          "ci": [
+            0.3881974549014124,
+            0.43253153417424467
+          ]
+        },
+        "outcomes.f1": {
+          "value": 0.5253121452894438,
+          "ci": [
+            0.5055727264212794,
+            0.5459117237663329
+          ]
+        },
+        "mean_field_f1": {
+          "value": 0.47532380914703065,
+          "ci": [
+            0.45034326147569875,
+            0.5019761501734032
+          ]
+        },
+        "population.unique_f1": {
+          "value": 0.6273746735623944,
+          "ci": [
+            0.6062236286919831,
+            0.647186256234571
+          ]
+        },
+        "intervention.unique_f1": {
+          "value": 0.5479275801856447,
+          "ci": [
+            0.5215038716298163,
+            0.5720561550950244
+          ]
+        },
+        "control.unique_f1": {
+          "value": 0.3194444444444444,
+          "ci": [
+            0.22151898734177214,
+            0.4164305949008499
+          ]
+        },
+        "outcomes.unique_f1": {
+          "value": 0.6033360203385627,
+          "ci": [
+            0.5829081632653061,
+            0.6239199094213694
+          ]
+        },
+        "mean_unique_f1": {
+          "value": 0.5245206796327615,
+          "ci": [
+            0.4982334404903948,
+            0.5506066866201366
+          ]
+        },
+        "population.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "population.invented": {
+          "value": null,
+          "ci": null
+        },
+        "population.missed": {
+          "value": 0.023706896551724137,
+          "ci": [
+            0.010775862068965518,
+            0.03879310344827586
+          ]
+        },
+        "intervention.left_empty": {
+          "value": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.invented": {
+          "value": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "undefined_resamples": 744
+        },
+        "intervention.missed": {
+          "value": 0.019438444924406047,
+          "ci": [
+            0.008620689655172414,
+            0.032467532467532464
+          ]
+        },
+        "control.left_empty": {
+          "value": 0.9131736526946108,
+          "ci": [
+            0.8816568047337278,
+            0.9415384615384615
+          ]
+        },
+        "control.invented": {
+          "value": 0.08083832335329341,
+          "ci": [
+            0.05325443786982249,
+            0.11271676300578035
+          ]
+        },
+        "control.missed": {
+          "value": 0.5846153846153846,
+          "ci": [
+            0.5,
+            0.6695652173913044
+          ]
+        },
+        "outcomes.left_empty": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.invented": {
+          "value": null,
+          "ci": null
+        },
+        "outcomes.missed": {
+          "value": 0.015086206896551725,
+          "ci": [
+            0.004310344827586207,
+            0.028017241379310345
+          ]
+        },
+        "sample_size.accuracy": {
+          "value": 0.8702290076335878,
+          "ci": [
+            0.8299595141700404,
+            0.908745247148289
+          ]
+        },
+        "sample_size.expert_null_kept": {
+          "value": null,
+          "ci": null
+        },
+        "sample_size.not_found": {
+          "value": 0.15602836879432624,
+          "ci": [
+            0.12142857142857143,
+            0.1935483870967742
+          ]
+        },
+        "population.hallucinated": {
+          "value": 0.3561746987951807,
+          "ci": [
+            0.3266518188567186,
+            0.3872659176029963
+          ]
+        },
+        "intervention.hallucinated": {
+          "value": 0.09451945988880063,
+          "ci": [
+            0.07554833468724614,
+            0.11464968152866242
+          ]
+        },
+        "control.hallucinated": {
+          "value": 0.047619047619047616,
+          "ci": [
+            0.010752688172043012,
+            0.10112359550561797
+          ]
+        },
+        "outcomes.hallucinated": {
+          "value": 0.0625,
+          "ci": [
+            0.04832146490335707,
+            0.07704569606801276
+          ]
+        },
+        "hallucinated": {
+          "value": 0.15694475016508916,
+          "ci": [
+            0.14375139727252403,
+            0.17021753756447633
+          ]
+        }
+      },
+      "invalid_reasons": {
+        "not_json": 5
+      },
+      "counts": {
+        "docs": 464,
+        "valid": 459,
+        "population.ref": 14729,
+        "population.unique_ref": 10715,
+        "population.ref_filled": 464,
+        "population.pred": 11976,
+        "population.tp": 7757,
+        "population.unique_pred": 8814,
+        "population.unique_tp": 6126,
+        "population.missed": 11,
+        "population.values": 1328,
+        "population.not_found": 473,
+        "population.repeats": 35,
+        "intervention.ref": 9745,
+        "intervention.unique_ref": 6375,
+        "intervention.ref_filled": 463,
+        "intervention.pred": 6481,
+        "intervention.tp": 4033,
+        "intervention.unique_pred": 4506,
+        "intervention.unique_tp": 2981,
+        "intervention.missed": 9,
+        "intervention.values": 1259,
+        "intervention.not_found": 119,
+        "intervention.repeats": 77,
+        "control.ref": 427,
+        "control.unique_ref": 379,
+        "control.ref_empty": 334,
+        "control.pred": 204,
+        "control.tp": 94,
+        "control.unique_pred": 197,
+        "control.unique_tp": 92,
+        "control.left_empty": 305,
+        "control.invented": 27,
+        "control.values": 84,
+        "control.not_found": 4,
+        "control.repeats": 4,
+        "outcomes.ref": 14130,
+        "outcomes.unique_ref": 9632,
+        "outcomes.ref_filled": 464,
+        "outcomes.pred": 7895,
+        "outcomes.tp": 5785,
+        "outcomes.unique_pred": 6495,
+        "outcomes.unique_tp": 4865,
+        "outcomes.missed": 7,
+        "outcomes.values": 1872,
+        "outcomes.not_found": 117,
+        "outcomes.repeats": 24,
+        "size.crowd_null": 202,
+        "size.crowd_null_number": 163,
+        "size.numbers": 423,
+        "size.not_found": 66,
+        "size.labelled": 262,
+        "size.correct": 228,
+        "control.ref_filled": 130,
+        "control.missed": 76,
+        "intervention.ref_empty": 1,
+        "intervention.left_empty": 0,
+        "intervention.invented": 1
+      }
+    }
+  },
+  "fine_tuned_minus_openai": {
+    "json_valid": {
+      "value": 0.004310344827586188,
+      "ci": [
+        0.0,
+        0.010775862068965525
+      ]
+    },
+    "population.precision": {
+      "value": -0.022497581028439906,
+      "ci": [
+        -0.05356056573597112,
+        0.008276107823304568
+      ]
+    },
+    "population.recall": {
+      "value": 0.14929730463711044,
+      "ci": [
+        0.12492205362710462,
+        0.17545482577860005
+      ]
+    },
+    "population.f1": {
+      "value": 0.07770378038720704,
+      "ci": [
+        0.058262762355478115,
+        0.09898904592353619
+      ]
+    },
+    "intervention.precision": {
+      "value": 0.11757760684073004,
+      "ci": [
+        0.08911022842539296,
+        0.145954609198363
+      ]
+    },
+    "intervention.recall": {
+      "value": 0.015289892252437154,
+      "ci": [
+        -0.015016518169986948,
+        0.04776997962417928
+      ]
+    },
+    "intervention.f1": {
+      "value": 0.07000661522954521,
+      "ci": [
+        0.046844543273986794,
+        0.09378329530956353
+      ]
+    },
+    "control.precision": {
+      "value": 0.29232207468448657,
+      "ci": [
+        0.1936992953159235,
+        0.3972505906207564
+      ]
+    },
+    "control.recall": {
+      "value": -0.3770491803278688,
+      "ci": [
+        -0.48760330578512395,
+        -0.27005870841487284
+      ]
+    },
+    "control.f1": {
+      "value": 0.028606039377088888,
+      "ci": [
+        -0.07571762505843854,
+        0.1276105060858424
+      ]
+    },
+    "outcomes.precision": {
+      "value": 0.12653024676807267,
+      "ci": [
+        0.10649537630609329,
+        0.147223970452516
+      ]
+    },
+    "outcomes.recall": {
+      "value": -0.0394904458598726,
+      "ci": [
+        -0.06035855194850137,
+        -0.018604651162790642
+      ]
+    },
+    "outcomes.f1": {
+      "value": 0.05037106610231534,
+      "ci": [
+        0.0356310611483025,
+        0.06500539760953561
+      ]
+    },
+    "mean_field_f1": {
+      "value": 0.05667187527403916,
+      "ci": [
+        0.027675168729136113,
+        0.08417195339640038
+      ]
+    },
+    "population.unique_f1": {
+      "value": 0.06052385481158418,
+      "ci": [
+        0.04202678226686429,
+        0.081254503631081
+      ]
+    },
+    "intervention.unique_f1": {
+      "value": 0.04578072102278796,
+      "ci": [
+        0.022229317341551424,
+        0.06967037150324795
+      ]
+    },
+    "control.unique_f1": {
+      "value": 0.026983535826968108,
+      "ci": [
+        -0.08244414782930809,
+        0.132612247197341
+      ]
+    },
+    "outcomes.unique_f1": {
+      "value": 0.04203569665644069,
+      "ci": [
+        0.028419281345203773,
+        0.05606569161915298
+      ]
+    },
+    "mean_unique_f1": {
+      "value": 0.04383095207944521,
+      "ci": [
+        0.014937643939615719,
+        0.07253199915899633
+      ]
+    },
+    "population.left_empty": {
+      "value": null,
+      "ci": null
+    },
+    "population.invented": {
+      "value": null,
+      "ci": null
+    },
+    "population.missed": {
+      "value": -0.03017241379310345,
+      "ci": [
+        -0.04525862068965517,
+        -0.015086206896551725
+      ]
+    },
+    "intervention.left_empty": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "undefined_resamples": 744
+    },
+    "intervention.invented": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "undefined_resamples": 744
+    },
+    "intervention.missed": {
+      "value": -0.032397408207343416,
+      "ci": [
+        -0.04967602591792657,
+        -0.017278617710583154
+      ]
+    },
+    "control.left_empty": {
+      "value": 0.23952095808383234,
+      "ci": [
+        0.19469026548672563,
+        0.28802588996763756
+      ]
+    },
+    "control.invented": {
+      "value": -0.23353293413173654,
+      "ci": [
+        -0.281437125748503,
+        -0.18960244648318045
+      ]
+    },
+    "control.missed": {
+      "value": 0.33076923076923076,
+      "ci": [
+        0.2556390977443609,
+        0.4117647058823529
+      ]
+    },
+    "outcomes.left_empty": {
+      "value": null,
+      "ci": null
+    },
+    "outcomes.invented": {
+      "value": null,
+      "ci": null
+    },
+    "outcomes.missed": {
+      "value": -0.015086206896551725,
+      "ci": [
+        -0.02586206896551724,
+        -0.004310344827586207
+      ]
+    },
+    "sample_size.accuracy": {
+      "value": 0.13358778625954204,
+      "ci": [
+        0.09125475285171103,
+        0.17813765182186225
+      ]
+    },
+    "sample_size.expert_null_kept": {
+      "value": null,
+      "ci": null
+    },
+    "sample_size.not_found": {
+      "value": -0.12624188471375172,
+      "ci": [
+        -0.162281679672984,
+        -0.09282765737874096
+      ]
+    },
+    "population.hallucinated": {
+      "value": -0.008424488355681017,
+      "ci": [
+        -0.013839898099157357,
+        -0.0034766454352441615
+      ]
+    },
+    "intervention.hallucinated": {
+      "value": 0.0018552907685490281,
+      "ci": [
+        -0.003246602270085181,
+        0.007807453548001662
+      ]
+    },
+    "control.hallucinated": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "outcomes.hallucinated": {
+      "value": 0.001110244569751129,
+      "ci": [
+        -0.0016020106799247466,
+        0.004063957361758828
+      ]
+    },
+    "hallucinated": {
+      "value": -0.0006145495456657485,
+      "ci": [
+        -0.0031116084856817722,
+        0.00217143602563181
+      ]
+    }
+  },
+  "openai_minus_qwen_few_shot": {
+    "json_valid": {
+      "value": 0.006465517241379337,
+      "ci": [
+        -0.004310344827586188,
+        0.017241379310344862
+      ]
+    },
+    "population.precision": {
+      "value": 0.14925237338866293,
+      "ci": [
+        0.11958122552182748,
+        0.18004607785197568
+      ]
+    },
+    "population.recall": {
+      "value": 0.06870799103808811,
+      "ci": [
+        0.04474534332256508,
+        0.09337210070706403
+      ]
+    },
+    "population.f1": {
+      "value": 0.10062391270111781,
+      "ci": [
+        0.07928345045075258,
+        0.12138890127755231
+      ]
+    },
+    "intervention.precision": {
+      "value": -0.10638531576007526,
+      "ci": [
+        -0.13945743523657106,
+        -0.0745604082117306
+      ]
+    },
+    "intervention.recall": {
+      "value": 0.1923037455105182,
+      "ci": [
+        0.16715320575197323,
+        0.21651964715316757
+      ]
+    },
+    "intervention.f1": {
+      "value": 0.0602921978992938,
+      "ci": [
+        0.036652856066886175,
+        0.08404584318719305
+      ]
+    },
+    "control.precision": {
+      "value": -0.22970213309082785,
+      "ci": [
+        -0.3707784931115554,
+        -0.10224043149050926
+      ]
+    },
+    "control.recall": {
+      "value": 0.44496487119437933,
+      "ci": [
+        0.3508403361344538,
+        0.5490716180371352
+      ]
+    },
+    "control.f1": {
+      "value": 0.04505539095217315,
+      "ci": [
+        -0.04374729503690444,
+        0.1390936190435046
+      ]
+    },
+    "outcomes.precision": {
+      "value": -0.12767457708219399,
+      "ci": [
+        -0.1526138174619397,
+        -0.10180555981748118
+      ]
+    },
+    "outcomes.recall": {
+      "value": 0.3341825902335457,
+      "ci": [
+        0.31037427067027185,
+        0.35855263157894735
+      ]
+    },
+    "outcomes.f1": {
+      "value": 0.14190487328493306,
+      "ci": [
+        0.11981980591596997,
+        0.16525772491286694
+      ]
+    },
+    "mean_field_f1": {
+      "value": 0.08696909370937944,
+      "ci": [
+        0.06293695067063404,
+        0.11302971162892361
+      ]
+    },
+    "population.unique_f1": {
+      "value": 0.0910750211548873,
+      "ci": [
+        0.06900157715437161,
+        0.11269691050247421
+      ]
+    },
+    "intervention.unique_f1": {
+      "value": 0.036599640444727854,
+      "ci": [
+        0.01478142286159867,
+        0.05772296759911055
+      ]
+    },
+    "control.unique_f1": {
+      "value": 0.04961162368898353,
+      "ci": [
+        -0.04132553606237821,
+        0.1461423061763959
+      ]
+    },
+    "outcomes.unique_f1": {
+      "value": 0.09711961402660241,
+      "ci": [
+        0.07763827188679162,
+        0.11714410672163744
+      ]
+    },
+    "mean_unique_f1": {
+      "value": 0.0686014748288003,
+      "ci": [
+        0.04366863785244035,
+        0.09466042941020036
+      ]
+    },
+    "population.left_empty": {
+      "value": null,
+      "ci": null
+    },
+    "population.invented": {
+      "value": null,
+      "ci": null
+    },
+    "population.missed": {
+      "value": 0.006465517241379313,
+      "ci": [
+        -0.010775862068965514,
+        0.021551724137931036
+      ]
+    },
+    "intervention.left_empty": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "undefined_resamples": 744
+    },
+    "intervention.invented": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "undefined_resamples": 744
+    },
+    "intervention.missed": {
+      "value": 0.012958963282937368,
+      "ci": [
+        -0.004310344827586209,
+        0.032397408207343416
+      ]
+    },
+    "control.left_empty": {
+      "value": -0.27245508982035926,
+      "ci": [
+        -0.32163742690058483,
+        -0.22187499999999993
+      ]
+    },
+    "control.invented": {
+      "value": 0.27245508982035926,
+      "ci": [
+        0.22289156626506024,
+        0.321875
+      ]
+    },
+    "control.missed": {
+      "value": -0.49230769230769234,
+      "ci": [
+        -0.5806451612903226,
+        -0.4074074074074074
+      ]
+    },
+    "outcomes.left_empty": {
+      "value": null,
+      "ci": null
+    },
+    "outcomes.invented": {
+      "value": null,
+      "ci": null
+    },
+    "outcomes.missed": {
+      "value": 0.0,
+      "ci": [
+        -0.015086206896551727,
+        0.015086206896551723
+      ]
+    },
+    "sample_size.accuracy": {
+      "value": -0.03053435114503822,
+      "ci": [
+        -0.06563706563706562,
+        0.0
+      ]
+    },
+    "sample_size.expert_null_kept": {
+      "value": null,
+      "ci": null
+    },
+    "sample_size.not_found": {
+      "value": -0.015363407157497594,
+      "ci": [
+        -0.045673302107728325,
+        0.014813991815269517
+      ]
+    },
+    "population.hallucinated": {
+      "value": -0.3456897708790601,
+      "ci": [
+        -0.3771166778413526,
+        -0.3160417392811218
+      ]
+    },
+    "intervention.hallucinated": {
+      "value": -0.08950189842367268,
+      "ci": [
+        -0.10983166847955769,
+        -0.0699899718777464
+      ]
+    },
+    "control.hallucinated": {
+      "value": -0.047619047619047616,
+      "ci": [
+        -0.10112359550561797,
+        -0.010638297872340425
+      ]
+    },
+    "outcomes.hallucinated": {
+      "value": -0.06021465883121123,
+      "ci": [
+        -0.07494439865077651,
+        -0.045428645038993375
+      ]
+    },
+    "hallucinated": {
+      "value": -0.15221560141186474,
+      "ci": [
+        -0.16560828012165701,
+        -0.13883756746731948
+      ]
+    }
+  },
+  "run": {
+    "model": "gpt-6-luna",
+    "served": "2026-12-27",
+    "input_tokens": 849020,
+    "cache_write_tokens": 847628,
+    "output_tokens": 181439,
+    "reasoning_tokens": 101003,
+    "cost_usd": 0.1968
+  }
+}
