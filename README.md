@@ -116,6 +116,23 @@ Four more training runs, scored on the same 464 validation abstracts. They do no
 
 The plan was written before the runs. Plan, all numbers and limits: [docs/experiments.md](docs/experiments.md).
 
+### How does it compare with an OpenAI model?
+
+An extra run after the final test, for scale. It does not change the final test result. gpt-6-luna got the same few-shot prompt as the base model, on the same 464 validation abstracts.
+
+| System | Mean field F1 (95% interval) | Sample size correct | Hallucinated values |
+| --- | --- | --- | --- |
+| Qwen3-1.7B, few-shot | 0.475 (0.450 to 0.502) | 0.870 | 0.157 |
+| gpt-6-luna, few-shot | 0.562 (0.545 to 0.581) | 0.840 | 0.005 |
+| **Fine-tuned Qwen3-1.7B** | **0.619 (0.597 to 0.642)** | 0.973 | 0.004 |
+
+- **The fine-tuned model scores higher on this task and in this labelling style**, by 0.057 (0.028 to 0.084).
+- **It had an advantage, so this does not show that it is the better model.** It was trained on this labelling style, and its epoch was picked on these same abstracts. gpt-6-luna saw three examples, and the prompt was not tuned for it. Part or all of the gap may be that advantage.
+- **Control groups:** no clear difference in F1. gpt-6-luna misses fewer real ones (9% against 42%), but names one more often where there is none (35% against 12%).
+- **Cost:** about $0.20 for the 464 abstracts.
+
+The plan was written before the run. Plan, all numbers and limits: [docs/openai_comparison.md](docs/openai_comparison.md).
+
 ## How this was built
 
 Built by Anurag Yadav, with help from Claude Code, an AI coding assistant.
