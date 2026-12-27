@@ -33,25 +33,25 @@ class DailyLimit(RuntimeError):
     pass
 
 
-def api_key(env_file: Path = Path(".env")) -> str:
-    key = os.environ.get("GROQ_API_KEY", "")
+def api_key(env_file: Path = Path(".env"), name: str = "GROQ_API_KEY") -> str:
+    key = os.environ.get(name, "")
     if not key and env_file.exists():
         for line in env_file.read_text(encoding="utf-8").splitlines():
-            name, _, value = line.partition("=")
-            if name.strip() == "GROQ_API_KEY":
+            left, _, value = line.partition("=")
+            if left.strip() == name:
                 key = value.strip().strip("\"'")
     if not key:
-        raise SystemExit("STOP: set GROQ_API_KEY in .env (see .env.example).")
+        raise SystemExit(f"STOP: set {name} in .env (see .env.example).")
     return key
 
 
-def post(body: dict, key: str) -> dict:
+def post(body: dict, key: str, url: str = URL) -> dict:
     headers = {
         "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
         "User-Agent": "python-client/1.0",  # the default Python agent is often blocked
     }
-    req = urllib.request.Request(URL, data=json.dumps(body).encode("utf-8"), headers=headers)
+    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers)
     with urllib.request.urlopen(req, timeout=120) as r:
         return json.load(r)
 

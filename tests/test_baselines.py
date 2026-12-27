@@ -1,7 +1,6 @@
 import email.message
 import http.client
 import io
-import json
 import sys
 import urllib.error
 from pathlib import Path
@@ -186,7 +185,7 @@ def test_key_is_read_from_env_file(tmp_path, monkeypatch):
 
 
 def test_committed_env_example_holds_no_key():
-    assert json.dumps((ROOT / ".env.example").read_text().strip()) == '"GROQ_API_KEY="'
+    assert (ROOT / ".env.example").read_text().split() == ["GROQ_API_KEY=", "OPENAI_API_KEY="]
 
 
 def test_origin_of_a_value():
