@@ -46,7 +46,7 @@ The notebooks read their files from private Kaggle datasets, so you need to uplo
 | Final test of phases 3 and 4, against expert labels | done, fine-tuning helps, see [docs/final_test.md](docs/final_test.md#results) |
 | 5. Ablation: LoRA rank and training-set size | done on validation, settings unchanged, see [docs/experiments.md](docs/experiments.md#results) |
 | 6. Serving with Ollama | done, 4-bit version runs on a GTX 1050, see [docs/local.md](docs/local.md) |
-| 7. Integration into medical-research-agent | built and tested on the [`local-extraction` branch](https://github.com/Anurag-YadavIIH/medical-research-agent/tree/local-extraction) of that project, not merged |
+| 7. Integration into medical-research-agent | done, merged into the main version of [that project](https://github.com/Anurag-YadavIIH/medical-research-agent#optional-local-extraction-with-ollama) as an option, off by default |
 
 ## Results
 
