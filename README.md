@@ -44,9 +44,9 @@ The notebooks read their files from private Kaggle datasets, so you need to uplo
 | 3. Baselines: prompts, scripts and rules | done, see [docs/baselines.md](docs/baselines.md) |
 | 4. QLoRA training | done, epoch 2 chosen on validation, see [docs/training.md](docs/training.md) |
 | Final test of phases 3 and 4, against expert labels | done, fine-tuning helps, see [docs/final_test.md](docs/final_test.md#results) |
-| 5. Ablation: LoRA rank and training-set size | planned, not run, see [docs/experiments.md](docs/experiments.md) |
+| 5. Ablation: LoRA rank and training-set size | done on validation, settings unchanged, see [docs/experiments.md](docs/experiments.md#results) |
 | 6. Serving with Ollama | done, 4-bit version runs on a GTX 1050, see [docs/local.md](docs/local.md) |
-| 7. Integration into medical-research-agent | built and tested on a local branch of that project, not merged |
+| 7. Integration into medical-research-agent | built and tested on the [`local-extraction` branch](https://github.com/Anurag-YadavIIH/medical-research-agent/tree/local-extraction) of that project, not merged |
 
 ## Results
 
@@ -97,6 +97,24 @@ What the validation scores do not show:
 - **Part of the gain can be annotation style**, and this is one training run with one seed.
 
 The output files do not record which checkpoint made them, so the epoch numbers rest on the file names and the order in the Kaggle log. All numbers, intervals and limits: [docs/baselines.md](docs/baselines.md) and [docs/training.md](docs/training.md).
+
+### Does the LoRA rank or the amount of data matter?
+
+Four more training runs, scored on the same 464 validation abstracts. They do not change the final test result.
+
+| Training run | Mean field F1 | Difference from the reference (95% interval) |
+| --- | --- | --- |
+| Reference: rank 16, all 3,966 abstracts | 0.619 | |
+| Rank 8 | 0.608 | -0.011 (-0.021 to -0.002) |
+| Rank 32 | 0.622 | +0.003 (-0.012 to +0.016) |
+| Half of the abstracts (1,983) | 0.604 | -0.015 (-0.032 to +0.006) |
+| A quarter of the abstracts (992) | 0.573 | -0.046 (-0.064 to -0.029) |
+
+- **The rank matters little.** Rank 8 is slightly worse, and no difference is shown for rank 32.
+- **The amount of data matters more.** A quarter of the data is clearly worse. With half of it the score is lower, but that difference is not shown.
+- **Limits:** each setting was trained once, and the reference has a small advantage because its epoch was picked on these same abstracts.
+
+The plan was written before the runs. Plan, all numbers and limits: [docs/experiments.md](docs/experiments.md).
 
 ## How this was built
 

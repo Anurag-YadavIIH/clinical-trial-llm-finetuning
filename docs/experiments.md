@@ -75,4 +75,66 @@ uv run python scripts/evaluate.py outputs/phase5/rank8_val.jsonl \
 
 ## Results
 
-Not run yet.
+Run on 26 and 27 December 2026, once each, on Kaggle T4 GPUs. **Validation only: these numbers are not test results**, and the final
+test result stays as it is. All numbers with their intervals: `docs/experiments_val.json`. Brackets are 95% bootstrap intervals.
+
+**In short.** The rank matters little: rank 8 is slightly worse, and for rank 32 no difference is shown. The amount of data matters more:
+a quarter of the documents is clearly worse. With half of them the score is lower too, but that difference is not shown.
+
+| Run minus reference | **Mean field F1 (decides)** | Shown? | Mean unique-token F1 |
+| --- | --- | --- | --- |
+| `rank8` | -0.011 [-0.021, -0.002] | yes, lower | -0.011 [-0.022, -0.002] |
+| `rank32` | +0.003 [-0.012, +0.016] | no | +0.001 [-0.015, +0.014] |
+| `data50` | -0.015 [-0.032, +0.006] | no | -0.015 [-0.034, +0.007] |
+| `data25` | -0.046 [-0.064, -0.029] | yes, lower | -0.045 [-0.066, -0.027] |
+
+The other metrics do not decide:
+
+| Metric | Reference | `rank8` | `rank32` | `data50` | `data25` |
+| --- | --- | --- | --- | --- | --- |
+| Rank, training documents | 16, 3,966 | 8, 3,966 | 32, 3,966 | 16, 1,983 | 16, 992 |
+| Validation loss at the end of epoch 2 | 0.233 | 0.237 | 0.229 | 0.253 | 0.277 |
+| **Mean field F1** | 0.619 [0.597, 0.642] | 0.608 [0.585, 0.632] | 0.622 [0.599, 0.644] | 0.604 [0.581, 0.628] | 0.573 [0.551, 0.595] |
+| Mean unique-token F1 | 0.637 [0.614, 0.661] | 0.626 [0.603, 0.650] | 0.638 [0.614, 0.661] | 0.622 [0.598, 0.647] | 0.592 [0.568, 0.614] |
+| Population F1 | 0.759 [0.741, 0.777] | 0.748 [0.727, 0.767] | 0.757 [0.738, 0.776] | 0.739 [0.717, 0.758] | 0.708 [0.684, 0.728] |
+| Intervention F1 | 0.627 [0.602, 0.652] | 0.621 [0.595, 0.645] | 0.623 [0.596, 0.651] | 0.598 [0.573, 0.622] | 0.590 [0.564, 0.617] |
+| Control F1 | 0.372 [0.294, 0.456] | 0.357 [0.278, 0.439] | 0.380 [0.301, 0.462] | 0.371 [0.290, 0.456] | 0.306 [0.233, 0.381] |
+| Outcomes F1 | 0.718 [0.698, 0.736] | 0.706 [0.686, 0.726] | 0.726 [0.708, 0.744] | 0.709 [0.690, 0.729] | 0.691 [0.672, 0.711] |
+| JSON valid | 1.000 [1.000, 1.000] | 0.998 [0.994, 1.000] | 1.000 [1.000, 1.000] | 0.991 [0.983, 0.998] | 0.974 [0.959, 0.987] |
+| Hallucinated values | 0.004 [0.002, 0.006] | 0.005 [0.003, 0.008] | 0.003 [0.001, 0.004] | 0.005 [0.003, 0.007] | 0.007 [0.005, 0.009] |
+| Control missed | 0.423 [0.338, 0.507] | 0.454 [0.370, 0.543] | 0.392 [0.313, 0.477] | 0.408 [0.328, 0.492] | 0.577 [0.492, 0.664] |
+| Sample size accuracy | 0.973 [0.951, 0.992] | 0.973 [0.953, 0.992] | 0.977 [0.958, 0.993] | 0.973 [0.953, 0.992] | 0.939 [0.908, 0.968] |
+| Outputs that hit the token limit | 0 | 1 | 0 | 2 | 8 |
+| Outputs that are not valid JSON | 0 | 1 | 0 | 4 | 12 |
+
+| Run minus reference | Population F1 | Intervention F1 | Control F1 | Outcomes F1 |
+| --- | --- | --- | --- | --- |
+| `rank8` | -0.011 [-0.023, -0.000] | -0.007 [-0.017, +0.004] | -0.015 [-0.049, +0.016] | -0.011 [-0.021, -0.003] |
+| `rank32` | -0.002 [-0.014, +0.008] | -0.004 [-0.018, +0.009] | +0.009 [-0.047, +0.058] | +0.008 [+0.000, +0.016] |
+| `data50` | -0.020 [-0.036, -0.006] | -0.030 [-0.047, -0.013] | -0.001 [-0.064, +0.075] | -0.008 [-0.019, +0.002] |
+| `data25` | -0.052 [-0.074, -0.032] | -0.038 [-0.054, -0.019] | -0.066 [-0.133, -0.010] | -0.027 [-0.040, -0.014] |
+
+**What this shows**
+
+1. **Rank 16 was a reasonable choice.** Rank 8 loses 0.011, and its interval ends just below 0. Such a small difference can still be
+   chance, because each rank was trained once. Doubling the rank to 32 brought no gain that these runs can show. That does not prove
+   that ranks 16 and 32 are equal.
+2. **992 documents are too few.** The model loses 0.046, all four fields are lower and it misses more of the labelled controls (0.577
+   against 0.423). It also wrote 12 answers that are not valid JSON, against none for the reference.
+3. **The gain from more data seems to get smaller.** Mean field F1 goes from 0.573 to 0.604 to 0.619 as the documents double twice: first
+   +0.031, then +0.015. The second step is not shown on the average, although population and intervention F1 alone are lower with half
+   the data. The model may still gain a little from more documents, but these runs did not test more than 3,966.
+
+**What it does not show**
+
+- **One run and one seed per setting.** A second training run could move any of these scores by an amount that was not measured.
+- **The reference has a small advantage**, because its epoch was picked on these same documents. This can make the other runs look
+  slightly worse than they are, which matters most for the small difference of `rank8`.
+- **Less data also meant fewer training steps** (248 and 124 instead of 496). The runs cannot separate the two effects.
+- The scores are against crowd labels, and none of these models was run on the test set.
+
+**The settings do not change.** The model of phase 4 stays the final model.
+
+**Checks before scoring.** Each run answered the same 464 documents in the same order, with the planned rank, alpha, documents and stop
+step, and its log shows no crash and no memory error. No run was repeated. The four runs took 10.7 GPU hours, close to the estimate
+of 10.
