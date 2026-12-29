@@ -1,0 +1,27 @@
+{
+  "note": "Made-up abstract, not a real study. One run, not picked from several.",
+  "model": "Fine-tuned Qwen3-1.7B, Q4_K_M in Ollama 0.40.25, greedy decoding, thinking off",
+  "run_on": "2026-12-30",
+  "abstract": "BACKGROUND: Poor sleep is common in older adults with chronic knee pain. We tested whether a home stretching programme improves sleep. METHODS: In this randomised trial, 120 adults aged 60 to 80 years with knee osteoarthritis were assigned to a daily home stretching programme or to usual care for 12 weeks. The primary outcome was sleep quality. Secondary outcomes were knee pain and walking speed. RESULTS: Sleep quality improved more with stretching than with usual care. Knee pain was also lower in the stretching group, while walking speed did not differ. CONCLUSION: A home stretching programme may improve sleep in older adults with knee osteoarthritis.",
+  "answer": {
+    "population": [
+      "older adults with chronic knee pain.",
+      "120 adults aged 60 to 80 years with knee osteoarthritis",
+      "older adults with knee osteoarthritis."
+    ],
+    "intervention": [
+      "home stretching programme",
+      "daily home stretching programme or to usual care",
+      "stretching"
+    ],
+    "control": [],
+    "outcomes": [
+      "sleep quality.",
+      "knee pain and walking speed.",
+      "Sleep quality",
+      "Knee pain",
+      "walking speed"
+    ],
+    "sample_size": 120
+  }
+}
